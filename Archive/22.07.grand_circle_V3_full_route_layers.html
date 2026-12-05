@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Circle — 12 Days · Berlin · Sweden · Baltics · Poland · Berlin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410; --paper: #f5f0e8; --amber: #c8832a; --amber-light: #e8a84a;
+    --forest: #2d4a2a; --forest-light: #4a7a44; --sea: #1a3a5c; --sea-light: #2a5a8c;
+    --rust: #8b3a1a; --muted: #7a7060; --rule: #d4c9a8; --night: #0d1117; --card-bg: #faf6ee;
+    --rest: #3a1a5c; --rest-light: #7a4aac;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Crimson Pro', Georgia, serif; font-size: 1rem; line-height: 1.7; }
+
+  .hero { background: var(--night); color: var(--paper); padding: 80px 40px 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(200,131,42,0.15) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(42,90,140,0.2) 0%, transparent 50%), radial-gradient(ellipse at 60% 80%, rgba(58,26,92,0.2) 0%, transparent 50%); }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber-light); margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .hero h1 span { color: var(--amber-light); font-style: italic; }
+  .hero-sub { font-family: 'Crimson Pro', serif; font-size: 1.15rem; font-weight: 300; color: rgba(245,240,232,0.75); max-width: 620px; margin-bottom: 18px; font-style: italic; }
+  .hero-note { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.45); border: 1px solid rgba(245,240,232,0.15); padding: 5px 12px; border-radius: 2px; margin-bottom: 36px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 30px; }
+  .stat { border-left: 2px solid var(--amber); padding-left: 14px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--amber-light); line-height: 1; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.55); margin-top: 3px; }
+
+  .main { max-width: 900px; margin: 0 auto; padding: 0 30px 80px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin: 50px 0 24px; }
+
+  .overview-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 15px; }
+  .overview-table th { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--rule); background: var(--card-bg); }
+  .overview-table td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .overview-table tr:last-child td { border-bottom: none; }
+  .overview-table tr:hover td { background: rgba(200,131,42,0.04); }
+
+  .day-badge { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; background: var(--ink); color: var(--paper); padding: 2px 8px; border-radius: 2px; white-space: nowrap; }
+  .day-badge.dep { background: var(--sea); }
+  .day-badge.ferry { background: var(--sea-light); }
+  .day-badge.finish { background: var(--rust); }
+  .day-badge.rest { background: var(--rest); }
+  .km-cell { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--amber); font-weight: 500; white-space: nowrap; }
+  .ferry-row td { background: rgba(26,58,92,0.04); }
+  .dep-row td { background: rgba(26,58,92,0.07); }
+  .rest-row td { background: rgba(58,26,92,0.05); }
+  .total-row td { background: var(--ink); color: var(--paper); border-top: 2px solid var(--amber); }
+  .total-row .km-cell { color: var(--amber-light); font-weight: 500; }
+
+  .totals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; }
+  .total-card { background: var(--ink); color: var(--paper); padding: 20px; border-radius: 2px; }
+  .total-card-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--amber-light); line-height: 1; }
+  .total-card-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 6px; }
+  .total-card.highlight { background: var(--amber); }
+  .total-card.highlight .total-card-num { color: var(--ink); }
+  .total-card.highlight .total-card-label { color: rgba(26,20,16,0.65); }
+  .total-card.rest-card { background: var(--rest); }
+  .total-card.rest-card .total-card-num { color: var(--rest-light); }
+
+  .leg-divider { display: flex; align-items: center; gap: 16px; margin: 40px 0 28px; }
+  .leg-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--paper); background: var(--ink); padding: 4px 14px; border-radius: 2px; white-space: nowrap; }
+  .leg-label.sea { background: var(--sea); }
+  .leg-label.forest { background: var(--forest); }
+  .leg-label.home { background: var(--rust); }
+  .leg-label.rest { background: var(--rest); }
+  .leg-line { flex: 1; height: 1px; background: var(--rule); }
+
+  .day-card { border: 1px solid var(--rule); border-radius: 2px; margin-bottom: 28px; overflow: hidden; background: var(--card-bg); }
+  .day-card.dep-card { border-color: var(--sea-light); background: rgba(26,58,92,0.03); }
+  .day-card.rest-card-border { border-color: var(--rest-light); border-width: 2px; }
+
+  .day-header { display: flex; align-items: baseline; gap: 16px; padding: 18px 22px 14px; border-bottom: 1px solid var(--rule); }
+  .day-header.dep-header { background: rgba(26,58,92,0.06); }
+  .day-header.rest-header { background: rgba(58,26,92,0.06); border-bottom-color: rgba(122,74,172,0.25); }
+
+  .day-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; line-height: 1; color: var(--rule); flex-shrink: 0; }
+  .day-number.dep-num { color: rgba(42,90,140,0.3); }
+  .day-number.rest-num { color: rgba(122,74,172,0.3); }
+
+  .day-title-block { flex: 1; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .day-meta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--muted); margin-top: 4px; }
+  .day-km { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--amber); flex-shrink: 0; text-align: right; }
+  .day-km small { display: block; font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 400; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .day-km.dep-km { color: var(--sea-light); }
+  .day-km.rest-km { color: var(--rest-light); }
+
+  .type-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; margin-right: 6px; }
+  .tag-road { background: rgba(122,112,96,0.15); color: var(--muted); }
+  .tag-ferry { background: rgba(26,58,92,0.12); color: var(--sea); }
+  .tag-nature { background: rgba(45,74,42,0.12); color: var(--forest); }
+  .tag-rest { background: rgba(58,26,92,0.12); color: var(--rest-light); }
+  .tag-dep { background: rgba(26,58,92,0.12); color: var(--sea-light); }
+
+  .waypoints { padding: 6px 0; }
+  .waypoint { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 14px; align-items: start; padding: 10px 22px; border-bottom: 1px solid rgba(212,201,168,0.4); font-size: 15px; }
+  .waypoint:last-child { border-bottom: none; }
+  .waypoint-icon { font-size: 14px; line-height: 1.6; text-align: center; }
+  .waypoint-name { font-weight: 400; color: var(--ink); line-height: 1.4; }
+  .waypoint-name strong { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .waypoint-detail { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 2px; line-height: 1.4; }
+  .waypoint-coords { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(122,112,96,0.7); white-space: nowrap; line-height: 1.6; text-align: right; }
+
+  .nature-block { margin: 4px 22px 10px; border: 1px solid var(--forest-light); border-left: 4px solid var(--forest); background: rgba(45,74,42,0.04); padding: 14px 16px; border-radius: 0 2px 2px 0; }
+  .nature-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--forest-light); margin-bottom: 6px; }
+  .nature-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .nature-stars { color: var(--amber); font-size: 13px; margin-bottom: 6px; }
+  .nature-desc { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+  .rest-activity { margin: 4px 22px 10px; border: 1px solid rgba(122,74,172,0.3); border-left: 4px solid var(--rest-light); background: rgba(58,26,92,0.04); padding: 14px 16px; border-radius: 0 2px 2px 0; }
+  .rest-activity-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--rest-light); margin-bottom: 6px; }
+  .rest-activity-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .rest-activity-desc { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+  .overnight-block { margin: 4px 22px 16px; border: 1px solid var(--amber); border-left: 4px solid var(--amber); background: rgba(200,131,42,0.04); padding: 14px 16px; border-radius: 0 2px 2px 0; }
+  .overnight-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+  .overnight-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .overnight-stars { color: var(--amber); font-size: 13px; margin-bottom: 6px; }
+  .overnight-desc { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.5; margin-bottom: 8px; }
+  .overnight-contacts { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); line-height: 1.8; }
+  .book-alert { display: inline-block; background: var(--rust); color: white; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-top: 6px; }
+
+  .ferry-block { margin: 4px 22px 16px; border: 1px solid var(--sea-light); border-left: 4px solid var(--sea); background: rgba(26,58,92,0.04); padding: 14px 16px; border-radius: 0 2px 2px 0; }
+  .ferry-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--sea-light); margin-bottom: 6px; }
+  .ferry-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .ferry-detail { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.5; margin-bottom: 8px; }
+  .ferry-spec { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--sea); line-height: 1.8; }
+
+  .checklist { list-style: none; }
+  .checklist li { display: flex; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box { width: 18px; height: 18px; border: 1.5px solid var(--muted); border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+  .check-priority { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 2px 6px; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+  .p-critical { background: var(--rust); color: white; }
+  .p-high { background: var(--amber); color: white; }
+  .p-medium { background: var(--forest-light); color: white; }
+
+  /* ── Font size slider widget ── */
+  #font-slider-wrap {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: var(--night); border: 1px solid rgba(245,240,232,0.12);
+    border-radius: 4px; padding: 10px 14px; display: flex; align-items: center;
+    gap: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    font-family: 'DM Mono', monospace;
+  }
+  #font-slider-wrap label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.45); white-space: nowrap; }
+  #font-slider { -webkit-appearance: none; appearance: none; width: 90px; height: 3px; background: rgba(245,240,232,0.15); border-radius: 2px; outline: none; cursor: pointer; }
+  #font-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--amber); cursor: pointer; }
+  #font-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); cursor: pointer; border: none; }
+  #font-size-val { font-size: 9px; color: var(--amber-light); min-width: 28px; text-align: right; letter-spacing: 1px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 24px 30px; text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; max-width: 900px; margin: 0 auto; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 40px; }
+    .main { padding: 0 16px 60px; }
+    .hero-stats { gap: 20px; }
+    .waypoint { grid-template-columns: 24px 1fr; }
+    .waypoint-coords { display: none; }
+    .day-header { flex-wrap: wrap; }
+  }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/><style>
+.v3top{position:sticky;top:0;z-index:3000;background:#111;padding:10px;display:flex;gap:8px;flex-wrap:wrap}.v3top button{background:#c8832a;color:#fff;border:0;padding:8px 10px;border-radius:6px}.v3map{height:700px;margin:20px 0;border-radius:12px}.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.dash div{background:#111;color:#fff;padding:15px;border-radius:10px}.dash b{display:block;font-size:28px;color:#e8a84a}</style></head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">BMW R 1300 GS · Solo · Road Edition · End of May</div>
+    <h1>Grand Circle<br><span>13 Days · Departure + 11 Riding + 1 Rest · All Tarmac</span></h1>
+    <p class="hero-sub">Pick up the bike in Berlin on the afternoon of Day 0, ride to Rostock, board the 21:30 TT-Line ferry, and wake up in Sweden. 4 days through Sweden, across to Estonia by night ferry, then south through the Baltic states and Poland — a rest day on the Masurian lakes — home to Berlin on Day 12.</p>
+    <div class="hero-note">⚠ 100% tarmac · Day 0 = departure evening (Berlin→Rostock + overnight ferry) · Days 1–12 = Sweden onwards · Day 10 = rest</div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">13</div><div class="stat-label">Calendar Days</div></div>
+      <div class="stat"><div class="stat-num">11</div><div class="stat-label">Riding Days</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Rest Day (Masuria)</div></div>
+      <div class="stat"><div class="stat-num">~2,790</div><div class="stat-label">km riding</div></div>
+      <div class="stat"><div class="stat-num">~867</div><div class="stat-label">km by ferry</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">National Parks</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Countries</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="v3top"><button onclick="showAllRoutes()">All Routes</button><button onclick="showDay(0)">D0</button><button onclick="showDay(1)">D1</button><button onclick="showDay(2)">D2</button><button onclick="showDay(3)">D3</button><button onclick="showDay(4)">D4</button><button onclick="showDay(5)">D5</button><button onclick="showDay(6)">D6</button><button onclick="showDay(7)">D7</button><button onclick="showDay(8)">D8</button><button onclick="showDay(9)">D9</button><button onclick="showDay(10)">D10</button><button onclick="showDay(11)">D11</button><button onclick="showDay(12)">D12</button></div><div class="main"><div class="section-title">V3 Expedition Command Center</div><div class="dash"><div><b>3657</b>Total km</div><div><b>13</b>Days</div><div><b>6</b>Countries</div><div><b>7</b>Parks</div><div><b>2</b>Ferries</div></div><div id="mapv3" class="v3map"></div></div><div class="main">
+
+  <div class="section-title">Route Overview</div>
+
+  <table class="overview-table">
+    <thead><tr><th>Day</th><th>Section</th><th>Night</th><th>km</th></tr></thead>
+    <tbody>
+      <tr class="dep-row">
+        <td><span class="day-badge dep">Day 0</span></td>
+        <td><strong>Departure —</strong> Berlin → Rostock → board TT-Line 21:30 → overnight ferry to Trelleborg</td>
+        <td>Sleep on TT-Line ferry</td>
+        <td class="km-cell">230 + 🚢310</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 1</span></td>
+        <td>Trelleborg (07:30) → Söderåsen NP → Store Mosse NP → Lake Vättern → Jönköping</td>
+        <td>Lakeside cabin, Jönköping area</td>
+        <td class="km-cell">~290</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 2</span></td>
+        <td>Jönköping → Karlsborg → Tiveden NP → Örebro</td>
+        <td>Forest/lake cabin, Örebro area</td>
+        <td class="km-cell">~250</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 3</span></td>
+        <td>Örebro → Lake Hjälmaren → Road of Three Lakes → Kolarbyn Eco Lodge, Skinnskatteberg</td>
+        <td>Kolarbyn Eco Lodge ⭐4.6</td>
+        <td class="km-cell">~210</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 4</span></td>
+        <td>Kolarbyn → Uppsala → Norrtälje → Kapellskär → <em>Overnight Ferry</em></td>
+        <td>Sleep on DFDS ferry</td>
+        <td class="km-cell">~270 + 🚢557</td>
+      </tr>
+      <tr class="ferry-row">
+        <td><span class="day-badge ferry">Night 4→5</span></td>
+        <td colspan="2"><em>Kapellskär → Paldiski overnight (DFDS) · Dep. 21:00 · Arr. 08:30</em></td>
+        <td class="km-cell">🚢 557 km</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 5</span></td>
+        <td>Paldiski → Pakri Cliffs → Haapsalu → Matsalu NP</td>
+        <td>Tuulingu Guest House, Matsalu NP</td>
+        <td class="km-cell">~215</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 6</span></td>
+        <td>Pärnu → Soomaa NP → Cēsis → Gauja NP — overnight inside park</td>
+        <td>Treehouse Čiekurs, Gauja NP ⭐</td>
+        <td class="km-cell">~220</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 7</span></td>
+        <td>Cēsis → Gauja backroads → Riga bypass → Hill of Crosses → Kurtuvėnai NP</td>
+        <td>Yurt Village, Lake Medinis, Kurtuvėnai</td>
+        <td class="km-cell">~250</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 8</span></td>
+        <td>Kurtuvėnai → Kaunas → Trakai — overnight on Lake Galvė</td>
+        <td>Slėnis Trakai, lakeside cabin ⭐</td>
+        <td class="km-cell">~210</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 9</span></td>
+        <td>Trakai → Vilnius (morning) → Budzisko → Suwałki Highlands → Augustów → Giżycko</td>
+        <td>Lakeside cabin, Giżycko (Night 1 of 2)</td>
+        <td class="km-cell">~280</td>
+      </tr>
+      <tr class="rest-row">
+        <td><span class="day-badge rest">Day 10</span></td>
+        <td><strong>Rest Day — Giżycko, Masuria.</strong> Wolf's Lair · Boyen Fortress · sailing/kayaking · swing bridge</td>
+        <td>Same lakeside cabin (Night 2 of 2)</td>
+        <td class="km-cell">— no riding</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge">Day 11</span></td>
+        <td>Giżycko → Mrągowo → Olsztyn → Brodnica Lake District cabin</td>
+        <td>The Enclave, Brodnica Lake District</td>
+        <td class="km-cell">~240</td>
+      </tr>
+      <tr>
+        <td><span class="day-badge finish">Day 12</span></td>
+        <td>Bydgoszcz → Piła → Drawieński NP → Berlin</td>
+        <td>🏠 Home</td>
+        <td class="km-cell">~270</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="3"><strong>Total riding &nbsp;|&nbsp; Total by ferry &nbsp;|&nbsp; Grand total</strong></td>
+        <td class="km-cell">~2,790 + 🚢867 = ~3,657 km</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals-grid">
+    <div class="total-card highlight"><div class="total-card-num">~3,657</div><div class="total-card-label">km grand total</div></div>
+    <div class="total-card"><div class="total-card-num">~2,790</div><div class="total-card-label">km riding</div></div>
+    <div class="total-card"><div class="total-card-num">&lt;300</div><div class="total-card-label">km per day max</div></div>
+    <div class="total-card rest-card"><div class="total-card-num">2</div><div class="total-card-label">nights in Masuria</div></div>
+    <div class="total-card"><div class="total-card-num">6</div><div class="total-card-label">national parks</div></div>
+    <div class="total-card"><div class="total-card-num">6</div><div class="total-card-label">countries</div></div>
+  </div>
+
+  <div class="section-title">Day by Day</div>
+
+  <!-- DEPARTURE -->
+  <div class="leg-divider"><span class="leg-label sea">Day 0 — Departure Evening</span><div class="leg-line"></div></div>
+
+  <div class="day-card dep-card">
+    <div class="day-header dep-header">
+      <div class="day-number dep-num">00</div>
+      <div class="day-title-block">
+        <div class="day-title">Berlin → Rostock → TT-Line Ferry (21:30)</div>
+        <div class="day-meta"><span class="type-tag tag-dep">Departure</span><span class="type-tag tag-ferry">Overnight Ferry</span> Germany · Baltic Sea · not a riding day</div>
+      </div>
+      <div class="day-km dep-km">230 km<small>+ overnight ferry</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏍️</div>
+        <div class="waypoint-name"><strong>Berlin — Pick up bike, depart afternoon</strong><div class="waypoint-detail">Pick up the R 1300 GS mid-afternoon. A10/A19 north. ~230 km to Rostock, ~2.5h — arrive Rostock by 18:00–18:30 comfortably. Check-in for the 21:30 ferry opens ~3h before departure.</div></div>
+        <div class="waypoint-coords">52.5200, 13.4050</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">⛴️</div>
+        <div class="waypoint-name"><strong>Rostock — TT-Line Ferry Terminal, board 21:30</strong><div class="waypoint-detail">Zum Fährterminal 1, 18147 Rostock. Check-in closes ~1h before departure — aim to be at the port by 20:00. Dinner on board. The crossing is your first night's sleep.</div></div>
+        <div class="waypoint-coords">54.1517, 12.1006</div>
+      </div>
+    </div>
+    <div class="ferry-block">
+      <div class="ferry-label">🚢 Ferry Crossing 1 of 2 — Overnight</div>
+      <div class="ferry-name">Rostock → Trelleborg — TT-Line · Night crossing</div>
+      <div class="ferry-detail">Overnight crossing — book a cabin for proper sleep. Depart Rostock 21:30, arrive Trelleborg ~07:30. The crossing is your Night 0 accommodation — arrive in Sweden fresh and rested.</div>
+      <div class="ferry-spec">Distance: ~310 km (sea) &nbsp;|&nbsp; Duration: ~6h &nbsp;|&nbsp; Dep: 21:30 &nbsp;|&nbsp; Arr: ~07:30<br>Operator: TT-Line &nbsp;|&nbsp; Book: ttline.com — book a cabin for comfort</div>
+    </div>
+  </div>
+
+  <!-- LEG 1 — SWEDEN -->
+  <div class="leg-divider"><span class="leg-label forest">Leg 1 — Sweden</span><div class="leg-line"></div></div>
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">01</div>
+      <div class="day-title-block">
+        <div class="day-title">Trelleborg → Söderåsen NP → Store Mosse NP → Jönköping</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-nature">2 National Parks</span> Skåne → Småland · ~290 km · Wake up in Sweden</div>
+      </div>
+      <div class="day-km">~290 km<small>fresh off the ferry</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🛬</div>
+        <div class="waypoint-name"><strong>Trelleborg — Roll off 07:30, head northeast</strong><div class="waypoint-detail">Route 13 northeast ~60 km toward Skäralid. Fast, flat Skåne tarmac. The early morning light through beech forest at this hour is exceptional.</div></div>
+        <div class="waypoint-coords">55.3732, 13.1542</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">🌲 National Park 1 of 6 — Söderåsen</div>
+      <div class="nature-name">Söderåsen — Skåne's Grand Canyon</div>
+      <div class="nature-stars">⭐ 4.8</div>
+      <div class="nature-desc">One of Northern Europe's largest ancient deciduous forests. The Kopparhatten viewpoint sits 150m above a 90m-deep beech ravine — a dramatic first stop on Swedish soil. Naturum visitor centre at Skäralid is right off Route 13. Allow 1h. Arrive ~08:30, on the road again by 10:00.</div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">⛽</div>
+        <div class="waypoint-name"><strong>Älmhult — Fuel (~120 km from Trelleborg)</strong><div class="waypoint-detail">IKEA's birthplace. Good fuel stop before Store Mosse. The road northwest from here enters Småland's classic forest and lake country.</div></div>
+        <div class="waypoint-coords">56.5510, 14.1360</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">🌿 National Park 2 of 6 — Store Mosse</div>
+      <div class="nature-name">Store Mosse — Sweden's Largest Bog South of Lapland</div>
+      <div class="nature-stars">⭐ 4.7</div>
+      <div class="nature-desc">A vast, otherworldly raised bog — cotton grass, dwarf birch, carnivorous sundews. Cranes, ospreys and white-tailed eagles overhead in late May. The Naturum visitor centre is directly off Route 27 near Hillerstorp, on a short paved spur. Arrive ~13:00, allow 45–60 min on the boardwalks, on the road by 14:15.</div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Lake Vättern east shore — Gränna to Jönköping (~90 km)</strong><div class="waypoint-detail">Sweden's second-largest lake, 130 km long, deep blue-green. The road runs along the eastern shoreline through Gränna — home of Swedish peppermint candy — past Ekopark Omberg nature reserve. Arrive Jönköping ~16:30.</div></div>
+        <div class="waypoint-coords">58.0187, 14.4609</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 1 — Lakeside cabin, Jönköping area</div>
+      <div class="overnight-name">Jönköping area — lakeside cabin or nature lodge</div>
+      <div class="overnight-desc">Jönköping sits at the southern tip of Lake Vättern. Well-rated waterfront stugor and nature lodges. Strandhotellet Habo (on a smaller nearby lake) is a favourite, or search "stuga Jönköping" on booking.com. A rewarding end to a full first riding day.</div>
+      <div class="overnight-contacts">📍 Jönköping municipality &nbsp;|&nbsp; 57.78°N 14.16°E<br>🌐 booking.com — "stuga Jönköping" or "Vättern cabin"</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">02</div>
+      <div class="day-title-block">
+        <div class="day-title">Jönköping → Karlsborg → Tiveden NP → Örebro</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-nature">National Park</span> Bergslagen · ~250 km</div>
+      </div>
+      <div class="day-km">~250 km<small>best riding day</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">⛽</div>
+        <div class="waypoint-name"><strong>Karlsborg — Fuel & fortress (~90 km)</strong><div class="waypoint-detail">Where lakes Vänern and Vättern are barely 50 km apart. An enormous 19th-century fortress in a tiny town. Fuel here, then north on Road 49 to Tiveden.</div></div>
+        <div class="waypoint-coords">58.5350, 14.5024</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">🌲 National Park 3 of 6 — Tiveden</div>
+      <div class="nature-name">Tiveden — Southern Sweden's Wildest Forest</div>
+      <div class="nature-stars">⭐ 4.8</div>
+      <div class="nature-desc">The most dramatic national park in southern Sweden. Chaotic glacier-dumped boulder fields up to 10m high, narrow crevice valleys, deep wilderness lakes. Road 49 from Karlsborg reaches the park entrance at Stenkällegården in 27 km. Walk the Trollkyrka loop (~1h) through the crevices. Ancient, raw, unforgettable.</div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏙️</div>
+        <div class="waypoint-name"><strong>Örebro — arrive evening (~50 km from Tiveden)</strong><div class="waypoint-detail">Örebro has a fine medieval castle right in the centre on a river island — worth a 20-min look if arriving before sunset. Gateway to Bergslagen's iron country.</div></div>
+        <div class="waypoint-coords">59.2753, 15.2134</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 2 — Forest or lake cabin, Örebro area</div>
+      <div class="overnight-name">Forest/lake stay near Örebro</div>
+      <div class="overnight-desc">Several well-rated nature stays within 15 km of Örebro — forest cabins west toward Bergslagen or lakeside stugor near Lake Hjälmaren. Search "stuga Örebro" or "cabin Bergslagen" on booking.com.</div>
+      <div class="overnight-contacts">📍 Örebro municipality &nbsp;|&nbsp; ~59.28°N 15.22°E<br>🌐 booking.com — "stuga Örebro" or "cabin Bergslagen"</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">03</div>
+      <div class="day-title-block">
+        <div class="day-title">Örebro → Lake Hjälmaren → Road of Three Lakes → Kolarbyn Eco Lodge</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span> Bergslagen iron country · ~210 km · Short but exceptional overnight</div>
+      </div>
+      <div class="day-km">~210 km<small>arrive early, savour Kolarbyn</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Lake Hjälmaren morning loop (~30 km east of Örebro)</strong><div class="waypoint-detail">Sweden's fourth-largest lake, immediately east of Örebro. A quick morning ride along the northern shore through flat farmland and reed beds before heading north into Bergslagen. Good warm-up for the day.</div></div>
+        <div class="waypoint-coords">59.2500, 15.6000</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Nora — Road of Three Lakes, Tre Sjöars Väg (~80 km)</strong><div class="waypoint-detail">Route 244 through the heart of old Bergslagen iron country, past lakes Norasjön, Fåsjön and Usken. 18th-century ironworks, miners' homesteads, dense forest. One of Sweden's celebrated scenic motorcycle roads — all tarmac, all curves. Ice cream stop in the charming town of Nora.</div></div>
+        <div class="waypoint-coords">59.5207, 15.0438</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">⛽</div>
+        <div class="waypoint-name"><strong>Kopparberg — fuel (~30 km north of Nora)</strong><div class="waypoint-detail">Classic Bergslagen mining village. Old ironworks, 18th-century wooden buildings. Last fuel before Kolarbyn.</div></div>
+        <div class="waypoint-coords">59.8755, 15.0005</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 3 — Sweden's Wildest Hotel</div>
+      <div class="overnight-name">Kolarbyn Eco Lodge, Skinnskatteberg</div>
+      <div class="overnight-stars">★★★★½ 4.6 · 128 reviews</div>
+      <div class="overnight-desc">Primitive moss-roofed forest huts on a still canoe lake deep in Bergslagen forest. No electricity anywhere on site — candles and campfire only. Wood-fired hot tub, sauna, campfire cooking with provisions from the forest pantry. Reviewers unanimously describe it as a fairy-tale experience. Arriving early afternoon gives you the full evening — canoe at sunset, hot tub under the stars. The most memorable night of the entire trip.</div>
+      <div class="overnight-contacts">📍 Skärsjön, 739 92 Skinnskatteberg, Sweden &nbsp;|&nbsp; 59.8074°N 15.7287°E<br>📞 +46 70 400 70 53 &nbsp;|&nbsp; 🌐 kolarbyn.se</div>
+      <span class="book-alert">⚠ Book well ahead — fills fast for May/June</span>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">04</div>
+      <div class="day-title-block">
+        <div class="day-title">Kolarbyn → Uppsala → Norrtälje → Kapellskär Ferry</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-ferry">Overnight Ferry</span> Bergslagen → Stockholm hinterland → Baltic · ~270 km + 557 km sea</div>
+      </div>
+      <div class="day-km">827 km<small>road + overnight ferry</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Lake Mälaren north shore — Västerås to Enköping (~100 km)</strong><div class="waypoint-detail">E18/Route 55 along Sweden's third-largest lake. Gentle curves, forested shoreline, Viking burial mounds visible from the road. Easy, pleasant riding through the Stockholm hinterland.</div></div>
+        <div class="waypoint-coords">59.6091, 16.5448</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏛️</div>
+        <div class="waypoint-name"><strong>Uppsala — cathedral & lunch (~70 km from Kolarbyn)</strong><div class="waypoint-detail">Sweden's oldest university city. The Gothic cathedral — Scandinavia's largest — dominates the skyline. The old town along the Fyris river is excellent for lunch. Allow 1h. Uppsala also has the Gamla Uppsala burial mounds just north of the city — three enormous Viking-era royal burial mounds visible from the road.</div></div>
+        <div class="waypoint-coords">59.8586, 17.6389</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">☕</div>
+        <div class="waypoint-name"><strong>Norrtälje — Last fuel & stock up (~110 km from Uppsala)</strong><div class="waypoint-detail">Charming harbour town on the Stockholm archipelago edge. Last good food and fuel before Kapellskär. Allow 45 min — stock up for the overnight crossing.</div></div>
+        <div class="waypoint-coords">59.7575, 18.7066</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">⛴️</div>
+        <div class="waypoint-name"><strong>Kapellskär — DFDS Terminal (~40 km from Norrtälje)</strong><div class="waypoint-detail">Västra Kapellskär 8, 76015 Gräddö. Check-in closes 1h before departure. Free 12h parking in Area A. Arrive by 19:30 latest. Departure 21:00.</div></div>
+        <div class="waypoint-coords">59.7265, 19.0728</div>
+      </div>
+    </div>
+    <div class="ferry-block">
+      <div class="ferry-label">🚢 Ferry Crossing 2 of 2 — Overnight</div>
+      <div class="ferry-name">Kapellskär → Paldiski — DFDS</div>
+      <div class="ferry-detail">Overnight crossing — Night 4 accommodation. Dep. 21:00, arr. Paldiski 08:30. Book a cabin. Operates Tue/Thu/Fri/Sun only — your Day 4 date must match a sailing. This date locks the whole schedule.</div>
+      <div class="ferry-spec">Distance: ~557 km (sea) &nbsp;|&nbsp; Duration: ~10h &nbsp;|&nbsp; Dep: 21:00 &nbsp;|&nbsp; Arr: 08:30<br>Operator: DFDS &nbsp;|&nbsp; Book: dfds.com &nbsp;|&nbsp; Operates: Tue · Thu · Fri · Sun only</div>
+    </div>
+  </div>
+
+  <!-- LEG 2 — BALTIC -->
+  <div class="leg-divider"><span class="leg-label sea">Leg 2 — Baltic Return</span><div class="leg-line"></div></div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">05</div>
+      <div class="day-title-block">
+        <div class="day-title">Paldiski → Pakri Cliffs → Haapsalu → Matsalu NP</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-nature">National Park</span> Estonian west coast · ~215 km</div>
+      </div>
+      <div class="day-km">~215 km<small>Estonia's dramatic coast</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🛬</div>
+        <div class="waypoint-name"><strong>Paldiski North Port — Arrive 08:30</strong><div class="waypoint-detail">Peetri 11, 76805 Paldiski. 45 km west of Tallinn. The Pakri Peninsula cliffs are 5 km from the ferry terminal — ride the peninsula loop before heading south.</div></div>
+        <div class="waypoint-coords">59.3497, 24.0475</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🌊</div>
+        <div class="waypoint-name"><strong>Pakri Peninsula Cliffs — first stop (~5 km from port)</strong><div class="waypoint-detail">Estonia's most dramatic coastal scenery, almost literally at the ferry terminal. Limestone cliffs drop 20–25m straight into the Baltic, with views north to Finland on clear days. The peninsula loop road is ~20 km on smooth tarmac. A stunning way to arrive in Estonia at 09:00 on a May morning. Allow 45 min.</div></div>
+        <div class="waypoint-coords">59.3800, 23.9700</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏰</div>
+        <div class="waypoint-name"><strong>Haapsalu — Medieval castle & lunch (~80 km)</strong><div class="waypoint-detail">Best-preserved medieval episcopal fortress in the Baltics. Lovely waterfront promenade. Good 1h stop for lunch and a walk along the castle walls before the Matsalu coast.</div></div>
+        <div class="waypoint-coords">58.9430, 23.5424</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">🦅 National Park — Matsalu</div>
+      <div class="nature-name">Matsalu National Park — Europe's Premier Coastal Bird Reserve</div>
+      <div class="nature-stars">⭐ Ramsar-listed · Council of Europe Diploma</div>
+      <div class="nature-desc">A vast wetland of floodplain meadows, reedbeds, and shallow Matsalu Bay — one of the most important staging areas for migrating waterbirds in the whole of Europe. Over 2 million birds pass through in spring, including cranes, ospreys, white-tailed eagles and 271 documented species total. Eight birdwatching towers overlook the reedbeds and open water. In late May the meadows are in full flower and the air is alive with warblers. The park road from Haapsalu toward Pärnu passes along the bay edge — atmospheric even from the saddle.</div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 5 — Farm Guesthouse inside Matsalu NP</div>
+      <div class="overnight-name">Tuulingu Guest House, Haeska, Matsalu National Park</div>
+      <div class="overnight-desc">A renovated old farm barn house directly on the Matsalu Bay shore. The birdwatching tower is 30 metres from the front door — rated top 3 birdwatching towers in Northern Europe. Continental breakfast served daily. Wake to the sounds of cranes and warblers rising from the reedbeds. Sleep inside a national park rather than a town — this is what the Estonia leg is for.</div>
+      <div class="overnight-contacts">📍 Haeska, Lääne-Nigula Parish, Estonia &nbsp;|&nbsp; 58.7200°N 23.5800°E<br>🌐 booking.com — search "Tuulingu Guest House Haeska"</div>
+      <span class="book-alert">⚠ Small property — book ahead</span>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">06</div>
+      <div class="day-title-block">
+        <div class="day-title">Pärnu → Soomaa NP → Cēsis → Gauja NP — overnight inside the park</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-nature">2 National Parks</span> Estonia → Latvia · ~220 km</div>
+      </div>
+      <div class="day-km">~220 km<small>bog to sandstone valley</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🌿</div>
+        <div class="waypoint-name"><strong>Soomaa National Park — morning (~40 km from Pärnu)</strong><div class="waypoint-detail">Europe's largest raised bog. Riisa visitor centre on a paved road. 11,000 years of continuous wetland. Boardwalks drift over cotton grass and ancient peat. Allow 1h — then cross into Latvia.</div></div>
+        <div class="waypoint-coords">58.4667, 24.9859</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏰</div>
+        <div class="waypoint-name"><strong>Cēsis — medieval town & lunch (~150 km)</strong><div class="waypoint-detail">One of the most beautiful medieval towns in the Baltics. The 13th-century Livonian castle ruins overlook a sweeping park and river valley. Good lunch stop in the old town square before riding into Gauja NP for the afternoon.</div></div>
+        <div class="waypoint-coords">57.3121, 25.2700</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🌲</div>
+        <div class="waypoint-name"><strong>Gauja NP — Sigulda valley overlook (~30 km from Cēsis)</strong><div class="waypoint-detail">Latvia's largest national park. The Sigulda overlook reveals a deep sandstone valley with the Gauja river below and medieval castle ruins on both sides. Turaida Castle and Gūtmaņala Cave are 5 km away on forest roads. ⭐4.7 / 11,264 reviews.</div></div>
+        <div class="waypoint-coords">57.1521, 24.8557</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 6 — Pine Treehouse inside Gauja NP</div>
+      <div class="overnight-name">Treehouse Čiekurs, Lake Ninieris, Gauja National Park</div>
+      <div class="overnight-desc">A pine treehouse 5–6 metres up in a large pine tree, 3 km from Cēsis on the shore of Lake Ninieris, surrounded by Gauja National Park forest. Walking trails lead directly from the property to the Ērgļu cliffs and the Gauja river. No electricity noise, no traffic — just pine forest, lake water and the park at night. The contrast with last night's bay farmhouse is total: bog country yesterday, ancient sandstone valley tonight.</div>
+      <div class="overnight-contacts">📍 ~3 km from Cēsis, Gauja National Park, Latvia &nbsp;|&nbsp; ~57.32°N 25.28°E<br>🌐 Airbnb — search "Treehouse Čiekurs Cēsis" or "treehouse Gauja National Park"</div>
+      <span class="book-alert">⚠ Very limited capacity — book ahead</span>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">07</div>
+      <div class="day-title-block">
+        <div class="day-title">Cēsis → Gauja forest roads → Riga bypass → Hill of Crosses → Kurtuvėnai NP</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span> Latvia → Lithuania · ~250 km</div>
+      </div>
+      <div class="day-km">~250 km<small>forest roads to sacred hill</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🌲</div>
+        <div class="waypoint-name"><strong>Gauja forest backroads south — morning (~40 km)</strong><div class="waypoint-detail">Leave Cēsis on the P10 forest road south through the Gauja valley rather than the main highway. Winding tarmac through ancient pine, sandstone outcrops visible from the road, the river below. Far better riding than the A2 motorway. Rejoin the main road south of Sigulda.</div></div>
+        <div class="waypoint-coords">57.1000, 24.8500</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">⛽</div>
+        <div class="waypoint-name"><strong>Riga bypass — fuel (~80 km from Cēsis)</strong><div class="waypoint-detail">Use the A5/A8 ring road to bypass Riga entirely. Fuel on the bypass before heading south into Lithuania. The city stays on the horizon — no traffic, no city riding.</div></div>
+        <div class="waypoint-coords">56.9200, 24.1000</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">✝️ Unmissable — Hill of Crosses</div>
+      <div class="nature-name">Kryžių Kalnas — Hill of Crosses, near Šiauliai</div>
+      <div class="nature-stars">⭐ 4.8 · Nothing else like it in Europe</div>
+      <div class="nature-desc">A glacial hill covered in over 100,000 crosses, left by pilgrims, mourners and resisters over centuries. Soviets bulldozed it three times; Lithuanians rebuilt it overnight each time — the third time in a single night with thousands of people working in darkness. 12 km north of Šiauliai on a paved road. Allow 1h. One of the most genuinely moving places on the entire route.</div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 7 — Yurt Village, Kurtuvėnai Regional Park</div>
+      <div class="overnight-name">Yurt Village, Lake Medinis, Kurtuvėnai Regional Park, Lithuania</div>
+      <div class="overnight-desc">All-season yurts of natural wood and wool beside the still Lake Medinis, deep inside Kurtuvėnai Regional Park — a hilly, forested landscape of 30 lakes, river valleys and continental dunes between Šiauliai and Kaunas. Each yurt has a fridge, dining table, fireplace and multiple beds; sauna and hot tub available. The park is dark enough at night to see the Milky Way through the skylight. An enormous upgrade from flat Šiauliai farmland.</div>
+      <div class="overnight-contacts">📍 Lake Medinis, Kurtuvėnai Regional Park, Lithuania &nbsp;|&nbsp; ~55.85°N 22.60°E<br>🌐 lithuania.travel — search "Yurt Village Kurtuvėnai" or book via airbnb</div>
+      <span class="book-alert">⚠ Unique property — book ahead</span>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">08</div>
+      <div class="day-title-block">
+        <div class="day-title">Kurtuvėnai → Kaunas → Trakai — overnight on Lake Galvė</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span> Lithuania · ~210 km</div>
+      </div>
+      <div class="day-km">~210 km<small>yurt to island castle</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏙️</div>
+        <div class="waypoint-name"><strong>Kaunas — lunch stop (~90 km from Kurtuvėnai)</strong><div class="waypoint-detail">Lithuania's second city. UNESCO-listed interwar Modernist architecture — 1920s–40s buildings covering the entire old town, the largest concentration in the world. Laisvės Alėja pedestrian boulevard for lunch. Allow 1h.</div></div>
+        <div class="waypoint-coords">54.8985, 23.9036</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏰</div>
+        <div class="waypoint-name"><strong>Trakai Island Castle (~90 km from Kaunas)</strong><div class="waypoint-detail">A Gothic island fortress rising from Lake Galvė — the most photogenic sight in all three Baltic countries. Allow 2h: explore the castle, walk the lakeshore, eat kibinai (Karaite stuffed pastries unique to Trakai, sold everywhere). Lake reflections in late May afternoon light are extraordinary. Then overnight here — no need to rush on to Vilnius tonight.</div></div>
+        <div class="waypoint-coords">54.6524, 24.9347</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🌆</div>
+        <div class="waypoint-name"><strong>Vilnius old town — optional evening excursion (28 km)</strong><div class="waypoint-detail">Vilnius is just 28 km from Trakai — leave the bike at the overnight and take a taxi or bus in for the evening. The UNESCO baroque old town, Gediminas Castle hill and the Užupis artists' republic are all walkable. Back at the cabin by midnight.</div></div>
+        <div class="waypoint-coords">54.6872, 25.2797</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 8 — Lakeside Cabin on Lake Galvė, Trakai</div>
+      <div class="overnight-name">Slėnis Trakai — cabins on Lake Galvė</div>
+      <div class="overnight-desc">Cabins and bungalows right on the northern shore of Lake Galvė, with direct views of Trakai Island Castle floating on the water. Private beach, kayak and boat rental, sauna and three different bathhouse styles (Lithuanian, Finnish, Slavic) on site. Sleeping with the castle in view across the water is something you don't get by overnighting in Vilnius city. 35 km from Vilnius centre.</div>
+      <div class="overnight-contacts">📍 Slėnio g. 1, Trakai district, Lithuania &nbsp;|&nbsp; 54.6500°N 24.9400°E<br>🌐 slenis.lt &nbsp;|&nbsp; balticlakes.lt</div>
+      <span class="book-alert">⚠ Book ahead — popular in late May</span>
+    </div>
+  </div>
+
+  <!-- LEG 3 — POLAND -->
+  <div class="leg-divider"><span class="leg-label">Leg 3 — Poland: Masuria and Home</span><div class="leg-line"></div></div>
+
+  <!-- DAY 9 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">09</div>
+      <div class="day-title-block">
+        <div class="day-title">Trakai → Vilnius (morning) → Budzisko → Suwałki Highlands → Augustów → Giżycko</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span> Lithuania → Poland · ~280 km · Arrive rest stop</div>
+      </div>
+      <div class="day-km">~280 km<small>into Masuria</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🌆</div>
+        <div class="waypoint-name"><strong>Vilnius — morning walk if not visited last evening (~28 km from Trakai)</strong><div class="waypoint-detail">If you didn't go in last night, ride into Vilnius for a 1h morning walk: Gediminas Castle hill for the panorama, Gates of Dawn, Užupis micro-republic. Then fuel up and head southeast toward the border.</div></div>
+        <div class="waypoint-coords">54.6872, 25.2797</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🛂</div>
+        <div class="waypoint-name"><strong>Budzisko — Lithuania/Poland border (~140 km from Vilnius)</strong><div class="waypoint-detail">Main Via Baltica crossing. Fast and easy. The rolling Suwałki highlands begin immediately.</div></div>
+        <div class="waypoint-coords">54.3100, 23.0400</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Suwałki Landscape Park — scenic highland roads (~10 km off main route)</strong><div class="waypoint-detail">Northern Poland's most dramatic landscape — morainic hills, glacial lakes and river valleys carved by the last ice age. Take the road through Smolniki and along Lake Hańcza (Poland's deepest lake, 108m) instead of the main Via Baltica highway. Same direction, same time, completely different experience. The road winds between lakes Szurpiły, Jaczno and Hańcza through green hills that feel nothing like the flat Poland of popular imagination.</div></div>
+        <div class="waypoint-coords">54.0700, 22.8700</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🌊</div>
+        <div class="waypoint-name"><strong>Augustów — canal & fuel (~30 km south of Suwałki park)</strong><div class="waypoint-detail">19th-century Augustów Canal, still operational with original hand-operated locks. Brief stop along the canal bank. Fuel here before the Masurian lake roads west.</div></div>
+        <div class="waypoint-coords">53.8435, 22.9786</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Lake Śniardwy & Giżycko (~80 km west of Augustów)</strong><div class="waypoint-detail">Poland's largest lake. Arrive at Giżycko where a rotating swing bridge crosses the Łuczański Canal. Water on every side, fortress ruins, extraordinary late May light.</div></div>
+        <div class="waypoint-coords">54.0383, 21.7614</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 9 (of 2) — Masurian lakeside cabin</div>
+      <div class="overnight-name">Lakeside cabin, Giżycko / Masuria area</div>
+      <div class="overnight-desc">Choose a cabin with direct lake access — you'll be here for 2 nights. Opt for one on Lake Niegocin or Lake Kisajno with a private jetty, sauna, and rowing boat. The best options book quickly for late May. Search "cabin Giżycko lake" or "agroturystyka Mazury" on booking.com.</div>
+      <div class="overnight-contacts">📍 Giżycko area, Warmia-Masuria, Poland &nbsp;|&nbsp; ~54.04°N 21.76°E<br>🌐 booking.com — "cabin Giżycko lake" or "lake cabin Mazury"</div>
+      <span class="book-alert">⚠ Book 2 consecutive nights — fills fast in late May</span>
+    </div>
+  </div>
+
+  <!-- REST DAY - DAY 9 -->
+  <div class="leg-divider"><span class="leg-label rest">Day 10 — Masuria Rest Day</span><div class="leg-line"></div></div>
+
+  <div class="day-card rest-card-border">
+    <div class="day-header rest-header">
+      <div class="day-number rest-num">10</div>
+      <div class="day-title-block">
+        <div class="day-title">Giżycko, Masuria — Full Rest Day on the Lakes</div>
+        <div class="day-meta"><span class="type-tag tag-rest">Rest Day</span> Wolf's Lair · Boyen Fortress · Kayaking/Sailing · Swing Bridge · Smoked fish</div>
+      </div>
+      <div class="day-km rest-km">0 km<small>bike stays parked</small></div>
+    </div>
+
+    <div class="rest-activity">
+      <div class="rest-activity-label">🏛️ Morning — Wolf's Lair (Wilczy Szaniec)</div>
+      <div class="rest-activity-title">Hitler's Eastern Front HQ — Gierłoż, 25 km from Giżycko</div>
+      <div class="rest-activity-desc">In a dense forest near Kętrzyn lie the ruins of Hitler's primary Eastern Front headquarters, used from 1941–44. This was where Claus von Stauffenberg detonated the bomb in the July 1944 assassination attempt. The complex held ~200 bunkers — the reinforced concrete was largely impervious to German demolition in 1945, so cracked, tilted ruins remain scattered through the forest. Marked walking paths connect the main sites. No advance booking needed — tickets sold at the gate. Arrive early. Allow 2–2.5h including the drive.</div>
+    </div>
+
+    <div class="rest-activity">
+      <div class="rest-activity-label">⛵ Midday — On the Water</div>
+      <div class="rest-activity-title">Kayaking, Sailing and Swimming — Lakes Niegocin & Kisajno</div>
+      <div class="rest-activity-desc">Back in Giżycko, rent a kayak, pedal boat, or small sailing dinghy from the marina — no licence needed for small craft, and the calm waters of Lake Niegocin are ideal for an unhurried morning on the water. Paddle the connecting channel to Lake Kisajno for a quieter stretch lined with reed beds and summer cottages. Or join a short cruise on Lake Śniardwy — Poland's largest lake, wide enough to feel like open sea on a windy day. Allow 2–3h.</div>
+    </div>
+
+    <div class="rest-activity">
+      <div class="rest-activity-label">🏰 Afternoon — Boyen Fortress & Swing Bridge</div>
+      <div class="rest-activity-title">19th-Century Prussian Star Fortress and Poland's Only Rotating Bridge</div>
+      <div class="rest-activity-desc">Boyen Fortress (1843–1855) is a well-preserved star-shaped Prussian fortress that survived both world wars largely intact. Walk the bastions and tunnels, visit the museum with its scale model of the complex. Afterward, time a walk back through town for one of the daily openings of the Łuczański Canal swing bridge — manually rotated since 1889, the only such working bridge in Poland, and a small spectacle each time a boat needs to pass. Allow 1.5h combined.</div>
+    </div>
+
+    <div class="rest-activity">
+      <div class="rest-activity-label">🍽️ Evening — Lakeside dinner, Giżycko marina</div>
+      <div class="rest-activity-title">Smoked Lake Fish and a Long Baltic Evening</div>
+      <div class="rest-activity-desc">Giżycko has a real marina-town atmosphere in late May — sailing crews readying boats, lakeside restaurants serving smoked lake fish (a regional speciality), and Baltic-latitude daylight stretching until 22:00. A quiet, well-earned close to the one full day off the bike.</div>
+    </div>
+  </div>
+
+  <!-- DAY 10 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">11</div>
+      <div class="day-title-block">
+        <div class="day-title">Giżycko → Mrągowo → Olsztyn → Brodnica Lake District — lakeside cabin</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span> Masuria → Warmia → Brodnica lakes · ~240 km</div>
+      </div>
+      <div class="day-km">~240 km<small>lakes all day</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🏞️</div>
+        <div class="waypoint-name"><strong>Mrągowo — Masurian lake chain (~30 km)</strong><div class="waypoint-detail">The road threads between lakes Niegocin, Śniardwy and Mikołajskie. Early morning light on the water — one of the most quietly beautiful stretches of the entire trip.</div></div>
+        <div class="waypoint-coords">53.8651, 21.3021</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏰</div>
+        <div class="waypoint-name"><strong>Olsztyn — Gothic old town & lunch (~70 km from Mrągowo)</strong><div class="waypoint-detail">Warmia's capital. A 14th-century castle where Copernicus worked as an administrator. Excellent market square for lunch. Allow 1h.</div></div>
+        <div class="waypoint-coords">53.7784, 20.4942</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🌊</div>
+        <div class="waypoint-name"><strong>Brodnica — Drwęca river loops (~100 km from Olsztyn)</strong><div class="waypoint-detail">Medieval town nearly encircled by the Drwęca river on three sides. Gothic tower remains. Fuel here before Bydgoszcz.</div></div>
+        <div class="waypoint-coords">53.2600, 19.3990</div>
+      </div>
+    </div>
+    <div class="overnight-block">
+      <div class="overnight-label">🌙 Night 11 — Lakeside cabin, Brodnica Lake District</div>
+      <div class="overnight-name">The Enclave — Brodnica Lake District, Kuyavia-Pomerania</div>
+      <div class="overnight-desc">A lakeside cabin between Brodnica and Nowe Miasto Lubawskie, in the Brodnica Lake District landscape park — kayaks, SUP boards, a hot tub and fire pit on the water's edge. The surroundings are a mosaic of morainic lakes and forest; the Drwęca river is 5 km away. After two days of Masuria this feels like a natural extension — the lake country continues all the way west. A far better final night than riding into Bydgoszcz city.</div>
+      <div class="overnight-contacts">📍 Brodnica Lake District, Kuyavia-Pomerania, Poland &nbsp;|&nbsp; ~53.30°N 19.40°E<br>🌐 Airbnb — search "The Enclave Brodnica" or "lakeside cabin Brodnickie Pojezierze"</div>
+    </div>
+  </div>
+
+  <!-- DAY 11 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">12</div>
+      <div class="day-title-block">
+        <div class="day-title">Bydgoszcz → Piła → Drawieński NP → Berlin</div>
+        <div class="day-meta"><span class="type-tag tag-road">Road</span><span class="type-tag tag-nature">National Park</span> Poland → Germany · ~270 km · Final day</div>
+      </div>
+      <div class="day-km">~270 km<small>final day</small></div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🌲</div>
+        <div class="waypoint-name"><strong>Piła — Noteć valley & fuel (~90 km)</strong><div class="waypoint-detail">Broad Noteć river floodplain, birch forests, quiet roads before the pine forest thickens approaching Drawieński NP. Fuel in Piła.</div></div>
+        <div class="waypoint-coords">53.1513, 16.7383</div>
+      </div>
+    </div>
+    <div class="nature-block">
+      <div class="nature-label">🌲 National Park 6 of 6 — Drawieński NP</div>
+      <div class="nature-name">Drawieński NP — The Last Forest Before Berlin</div>
+      <div class="nature-stars">⭐ 4.6 · Almost unknown outside Poland</div>
+      <div class="nature-desc">Poland's most westerly national park and one of its least visited. The Drawa river meanders through pristine mixed forest in wide oxbow loops, with spring-fed lakes of extraordinary clarity. The road through the park from Drawno to Człopa is smooth, winding, and beautiful — 20 km of forest riding before rejoining the A2 west. A dignified close to the nature chapter of the trip, just 200 km from Berlin.</div>
+    </div>
+    <div class="waypoints">
+      <div class="waypoint">
+        <div class="waypoint-icon">🛣️</div>
+        <div class="waypoint-name"><strong>Gorzów Wielkopolski — A2 junction & last fuel (~50 km)</strong><div class="waypoint-detail">Join A2/E30 westbound. Last fuel in Poland before the German border at Świecko/Frankfurt (Oder). ~120 km to Berlin from the border.</div></div>
+        <div class="waypoint-coords">52.7325, 15.2369</div>
+      </div>
+      <div class="waypoint">
+        <div class="waypoint-icon">🏁</div>
+        <div class="waypoint-name"><strong>Berlin — Grand Circle Complete</strong><div class="waypoint-detail">~2,580 km of riding. 100% tarmac. 7 national parks. 2 ferries. 6 countries. Pakri cliffs at dawn. A treehouse in Gauja NP. A yurt under Lithuanian stars. Trakai castle at sunset. The hill of 100,000 crosses. A full day on the Masurian lakes. Arrive mid-afternoon.</div></div>
+        <div class="waypoint-coords">52.5200, 13.4050</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REST DAY TABLE -->
+  <div class="section-title">Masuria — Rest Day at a Glance</div>
+  <table class="overview-table">
+    <thead><tr><th>When</th><th>Where</th><th>What</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Morning</td><td>Wolf's Lair, Gierłoż (25 km)</td><td>Hitler's WWII bunker complex · Stauffenberg assassination site</td><td>~2.5h incl. drive</td></tr>
+      <tr><td>Midday</td><td>Lake Niegocin / Kisajno</td><td>Kayaking, sailing, swimming, or Śniardwy cruise</td><td>~2–3h</td></tr>
+      <tr><td>Afternoon</td><td>Boyen Fortress & swing bridge</td><td>Prussian star fortress · Poland's only rotating bridge</td><td>~1.5h</td></tr>
+      <tr><td>Evening</td><td>Giżycko marina</td><td>Smoked lake fish · long Baltic daylight · sailing atmosphere</td><td>Open-ended</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PARKS TABLE -->
+  <div class="section-title">Six National Parks on This Route</div>
+  <table class="overview-table">
+    <thead><tr><th>Park</th><th>Country · Day</th><th>Character</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Söderåsen</strong></td><td>🇸🇪 Sweden · Day 1</td><td>Ancient beech forest, 90m ravine — "Skåne's Grand Canyon"</td></tr>
+      <tr><td><strong>Store Mosse</strong></td><td>🇸🇪 Sweden · Day 1</td><td>Sweden's largest bog south of Lapland — cotton grass, cranes, ospreys</td></tr>
+      <tr><td><strong>Tiveden</strong></td><td>🇸🇪 Sweden · Day 2</td><td>Glacial boulders to 10m, crevice valleys — southern Sweden's wildest</td></tr>
+      <tr><td><strong>Matsalu</strong></td><td>🇪🇪 Estonia · Day 5</td><td>Ramsar-listed coastal wetland — 2 million migrating birds in spring, 8 observation towers</td></tr>
+      <tr><td><strong>Soomaa</strong></td><td>🇪🇪 Estonia · Day 6</td><td>Europe's largest raised bog — 11,000-year wetland boardwalk</td></tr>
+      <tr><td><strong>Gauja</strong></td><td>🇱🇻 Latvia · Day 6</td><td>Sandstone river valley, Cēsis castle, ancient pines — overnight inside the park</td></tr>
+      <tr><td><strong>Drawieński</strong></td><td>🇵🇱 Poland · Day 12</td><td>Drawa river oxbows, spring-fed lakes — last forest before Berlin</td></tr>
+    </tbody>
+  </table>
+
+  <!-- FERRY DETAILS -->
+  <div class="section-title">Ferry Details</div>
+  <div class="ferry-block" style="margin: 0 0 16px;">
+    <div class="ferry-label">🚢 Ferry 1 — Night 0→1 (Overnight, departure evening)</div>
+    <div class="ferry-name">Rostock → Trelleborg — TT-Line</div>
+    <div class="ferry-detail">Board in the evening after riding from Berlin. Night crossing — book a cabin. Arrive Trelleborg ~07:30, rested and ready for a full Day 1 in Sweden.</div>
+    <div class="ferry-spec">Departs: Zum Fährterminal 1, 18147 Rostock &nbsp;|&nbsp; GPS: 54.15168, 12.10058 &nbsp;|&nbsp; Dep: 21:30<br>Arrives: Norra Nyhamnsgatan 1b, 23161 Trelleborg &nbsp;|&nbsp; GPS: 55.373179, 13.154197 &nbsp;|&nbsp; Arr: ~07:30<br>Duration: ~6h &nbsp;|&nbsp; Sea: ~310 km &nbsp;|&nbsp; Book a cabin &nbsp;|&nbsp; ttline.com</div>
+  </div>
+  <div class="ferry-block" style="margin: 0 0 16px;">
+    <div class="ferry-label">🚢 Ferry 2 — Night 4→5 (Overnight)</div>
+    <div class="ferry-name">Kapellskär → Paldiski — DFDS</div>
+    <div class="ferry-detail">Overnight crossing — Night 4 accommodation. Book a cabin. Operates Tue/Thu/Fri/Sun only — Day 4 date must match a sailing. This date, once set, locks the entire schedule including the Day 0 TT-Line departure. Book both ferries together.</div>
+    <div class="ferry-spec">Departs: Västra Kapellskär 8, 76015 Gräddö &nbsp;|&nbsp; GPS: 59.7265, 19.0728 &nbsp;|&nbsp; Dep: 21:00<br>Arrives: Northern Port of Paldiski, Peetri 11 &nbsp;|&nbsp; GPS: 59.3497, 24.0475 &nbsp;|&nbsp; Arr: 08:30<br>Duration: ~10h &nbsp;|&nbsp; Sea: ~557 km &nbsp;|&nbsp; Operates: Tue · Thu · Fri · Sun &nbsp;|&nbsp; dfds.com</div>
+  </div>
+
+  <!-- BOOKING CHECKLIST -->
+  <div class="section-title">Booking Checklist</div>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span class="check-priority p-critical">Critical</span><div><strong>DFDS Ferry — Kapellskär → Paldiski (overnight, cabin)</strong><br><small style="color:var(--muted)">Book first — Tue/Thu/Fri/Sun only. Locks entire trip schedule. dfds.com</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-critical">Critical</span><div><strong>TT-Line Ferry — Rostock → Trelleborg (21:30, overnight, cabin)</strong><br><small style="color:var(--muted)">Book alongside DFDS. Evening crossing — cabin essential. ttline.com</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-critical">Critical</span><div><strong>Kolarbyn Eco Lodge, Skinnskatteberg (Night 3)</strong><br><small style="color:var(--muted)">Fills fast for May/June — book immediately. +46 70 400 70 53 · kolarbyn.se</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-critical">Critical</span><div><strong>Lakeside cabin, Giżycko / Masuria — 2 consecutive nights (Nights 9+10)</strong><br><small style="color:var(--muted)">Choose lake-access cabin with jetty. Book early — fills fast in late May. booking.com</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-high">High</span><div><strong>Treehouse Čiekurs, Gauja National Park, Latvia (Night 6)</strong><br><small style="color:var(--muted)">Very limited — 2 treehouses only. Airbnb — search "Treehouse Čiekurs Cēsis"</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-high">High</span><div><strong>Slėnis Trakai — lakeside cabin on Lake Galvė, Lithuania (Night 8)</strong><br><small style="color:var(--muted)">Popular in late May. slenis.lt · balticlakes.lt</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-high">High</span><div><strong>Lakeside cabin, Jönköping area (Night 1)</strong><br><small style="color:var(--muted)">Search "stuga Jönköping" on booking.com. Book early for late May.</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-medium">Normal</span><div><strong>Tuulingu Guest House, Matsalu National Park, Estonia (Night 5)</strong><br><small style="color:var(--muted)">Small farm guesthouse inside the NP. booking.com — search "Tuulingu Guest House Haeska"</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-medium">Normal</span><div><strong>Yurt Village, Lake Medinis, Kurtuvėnai Regional Park, Lithuania (Night 7)</strong><br><small style="color:var(--muted)">Airbnb — search "Yurt Village Kurtuvėnai" or contact via lithuania.travel</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-medium">Normal</span><div><strong>Forest/lake cabin, Örebro area (Night 2)</strong><br><small style="color:var(--muted)">Search "stuga Örebro" or "cabin Bergslagen" on booking.com</small></div></li>
+    <li><div class="check-box"></div><span class="check-priority p-medium">Normal</span><div><strong>The Enclave, Brodnica Lake District, Poland (Night 11)</strong><br><small style="color:var(--muted)">Airbnb — search "The Enclave Brodnica" or "lakeside cabin Brodnickie Pojezierze"</small></div></li>
+  </ul>
+
+</div>
+
+<footer>
+  Grand Circle · 13 Calendar Days · Day 0 Departure + 11 Riding Days + 1 Rest Day · BMW R 1300 GS · All Tarmac<br>
+  Berlin · Rostock · TT-Line · Sweden · DFDS · Estonia · Latvia · Lithuania · Poland · Berlin<br>
+  Ferry data from TT-Line &amp; DFDS official sites · Accommodation ratings from Google Maps
+</footer>
+
+<!-- Font size slider -->
+<div id="font-slider-wrap">
+  <label>Text</label>
+  <input type="range" id="font-slider" min="12" max="26" value="17" step="1">
+  <span id="font-size-val">17px</span>
+</div>
+
+<script>
+  const slider = document.getElementById('font-slider');
+  const val    = document.getElementById('font-size-val');
+  const saved  = localStorage.getItem('gc-font-size');
+  if (saved) { slider.value = saved; document.documentElement.style.fontSize = saved + 'px'; val.textContent = saved + 'px'; }
+  slider.addEventListener('input', () => {
+    const s = slider.value;
+    document.documentElement.style.fontSize = s + 'px';
+    val.textContent = s + 'px';
+    localStorage.setItem('gc-font-size', s);
+  });
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const map=L.map('mapv3');L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
+const dayRoutes={0:[[52.52,13.405],[54.1517,12.1006]],1:[[55.3732,13.1542],[56.02,13.25],[56.551,14.136],[57.2,13.92],[57.7826,14.1618]],2:[[57.7826,14.1618],[58.535,14.5024],[58.82,14.57],[59.2753,15.2134]],3:[[59.2753,15.2134],[59.5207,15.0438],[59.8755,15.0005],[59.8074,15.7287]],4:[[59.8074,15.7287],[59.6091,16.5448],[59.8586,17.6389],[59.7575,18.7066],[59.7265,19.0728]],5:[[59.3497,24.0475],[59.38,23.97],[58.943,23.5424],[58.72,23.58]],6:[[58.72,23.58],[58.4667,24.9859],[57.3121,25.27],[57.32,25.28]],7:[[57.32,25.28],[56.92,24.1],[56.0153,23.4167],[55.85,22.6]],8:[[55.85,22.6],[54.8985,23.9036],[54.6524,24.9347]],9:[[54.65,24.94],[54.6872,25.2797],[54.31,23.04],[54.07,22.87],[53.8435,22.9786],[54.0383,21.7614]],10:[[54.0383,21.7614],[54.0772,21.4886],[54.0383,21.7614]],11:[[54.0383,21.7614],[53.8651,21.3021],[53.7784,20.4942],[53.3,19.4]],12:[[53.3,19.4],[53.1513,16.7383],[53.15,15.75],[52.7325,15.2369],[52.52,13.405]]};
+const colors=['#0088ff','#00aa88','#ff8800','#aa55ff','#008800','#bb3333','#0066aa','#aa8800','#4488ff','#22aa66','#aa2266','#5555aa','#111'];
+let layers=[];function clearL(){layers.forEach(l=>map.removeLayer(l));layers=[]}
+window.showDay=function(d){clearL();let l=L.polyline(dayRoutes[d],{color:colors[d],weight:6}).addTo(map);layers=[l];map.fitBounds(l.getBounds(),{padding:[30,30]});}
+window.showAllRoutes=function(){clearL();Object.keys(dayRoutes).forEach(k=>layers.push(L.polyline(dayRoutes[k],{color:colors[k%colors.length],weight:4}).addTo(map)));let g=L.featureGroup(layers);map.fitBounds(g.getBounds(),{padding:[30,30]});}
+showAllRoutes();
+</script></body>
+</html>

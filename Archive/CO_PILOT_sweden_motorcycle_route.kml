@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Sweden Motorcycle Nature Route</name>
+<Placemark><name>Trelleborg</name><Point><coordinates>13.156,55.376,0</coordinates></Point></Placemark>
+<Placemark><name>Soderasen NP</name><Point><coordinates>13.289,56.041,0</coordinates></Point></Placemark>
+<Placemark><name>Bolmso Cottages</name><Point><coordinates>13.73,56.93,0</coordinates></Point></Placemark>
+<Placemark><name>Store Mosse NP</name><Point><coordinates>13.92,57.28,0</coordinates></Point></Placemark>
+<Placemark><name>Granna</name><Point><coordinates>14.47,58.02,0</coordinates></Point></Placemark>
+<Placemark><name>Omberg</name><Point><coordinates>14.63,58.35,0</coordinates></Point></Placemark>
+<Placemark><name>Tiveden Osjonas</name><Point><coordinates>14.89,58.77,0</coordinates></Point></Placemark>
+<Placemark><name>Kloten Nature Resort</name><Point><coordinates>15.30,59.87,0</coordinates></Point></Placemark>
+<Placemark><name>Norrtalje</name><Point><coordinates>18.70,59.76,0</coordinates></Point></Placemark>
+<Placemark><name>Kapellskar</name><Point><coordinates>19.01,59.72,0</coordinates></Point></Placemark>
+<Placemark><name>Recommended Route</name><LineString><tessellate>1</tessellate><coordinates>
+13.156,55.376,0
+13.40,55.65,0
+13.29,56.04,0
+13.55,56.40,0
+13.73,56.93,0
+13.92,57.28,0
+14.20,57.70,0
+14.47,58.02,0
+14.63,58.35,0
+14.78,58.55,0
+14.89,58.77,0
+15.05,59.10,0
+15.30,59.87,0
+15.60,59.95,0
+16.30,59.95,0
+17.20,59.90,0
+18.00,59.85,0
+18.70,59.76,0
+19.01,59.72,0
+</coordinates></LineString></Placemark>
+</Document>
+</kml>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Claude - Grand Circle Route Planner"
+  xmlns="http://www.topografix.com/GPX/1/1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.topografix.com/GPX/1/1
+  http://www.topografix.com/GPX/1/1/gpx.xsd">
+
+  <metadata>
+    <name>Grand Circle: Berlin - TET Sweden - Baltics - Berlin (11 days)</name>
+    <desc>11-day motorcycle grand circle. BMW R 1300 GS. Solo. End of May.
+ROUTE: Berlin - Rostock (ferry) - Trelleborg - TET Sweden - Kapellskar (ferry) - Paldiski - Haapsalu - Parnu - Soomaa NP - Gauja NP - Saulkrasti - Vilnius - Augustow - Berlin.
+Riga bypassed in favour of Gauja National Park forest roads.
+IMPORTANT: TET Sweden section (Trelleborg to Kapellskar) load separately from transeurotrail.org/sweden.
+Total: ~2,270 km riding + ~867 km by ferry = ~3,137 km grand total.</desc>
+    <author><name>Route planned via Claude / Anthropic</name></author>
+  </metadata>
+
+  <!-- ============================================================
+       WAYPOINTS
+       ============================================================ -->
+
+  <wpt lat="52.5200" lon="13.4050">
+    <name>START: Berlin</name>
+    <desc>DAY 1 START. Head north A10/A19 to Rostock. ~230 km, ~2.5h highway.</desc>
+    <sym>Flag, Green</sym>
+  </wpt>
+
+  <wpt lat="54.15168" lon="12.10058">
+    <name>DAY1: Rostock TT-Line Ferry Terminal</name>
+    <desc>FERRY 1 DEPART. Zum Faehrterminal 1, 18147 Rostock. Coords: TT-Line official. Check-in ~3h before. Midday sailing recommended. ttline.com</desc>
+    <sym>Navaid, Amber</sym>
+  </wpt>
+
+  <wpt lat="55.373179" lon="13.154197">
+    <name>DAY1: Trelleborg TT-Line Terminal</name>
+    <desc>FERRY 1 ARRIVE. Norra Nyhamnsgatan 1b, 23161 Trelleborg. Coords: TT-Line official. Start TET northeast. ~2h TET to first overnight.</desc>
+    <sym>Navaid, Amber</sym>
+  </wpt>
+
+  <wpt lat="56.029300" lon="14.156700">
+    <name>NIGHT1: Kristianstad (stuga/campsite)</name>
+    <desc>DAY 1 OVERNIGHT. ~150 km TET from Trelleborg. Book local stuga or campsite. TET track: transeurotrail.org/sweden.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="56.879004" lon="14.805800">
+    <name>DAY2: Vaxjo (fuel/lunch)</name>
+    <desc>DAY 2 WAYPOINT. Smaland plateau. TET gravel increases. Fuel and lunch. ~90 km from Kristianstad.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="57.929000" lon="13.936800">
+    <name>NIGHT2: Julared Glamping (5.0★)</name>
+    <desc>DAY 2 OVERNIGHT. Julared 1, 566 91 Habo. +46 392 200 00. julared.se. Forest dome tents, hot tub, sauna, breakfast. BOOK AHEAD.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="59.275300" lon="15.213400">
+    <name>DAY3: Orebro (castle/fuel)</name>
+    <desc>DAY 3 WAYPOINT. Medieval castle - 20 min stop. Fuel before Bergslagen. ~180 km from Julared.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="59.875500" lon="15.000500">
+    <name>DAY3: Kopparberg (coffee)</name>
+    <desc>DAY 3 WAYPOINT. Classic Bergslagen mining village. Old ironworks. Coffee stop.</desc>
+    <sym>Restaurant</sym>
+  </wpt>
+
+  <wpt lat="59.731542" lon="14.198224">
+    <name>NIGHT3: Big Hill Lodge, Filipstad (4.6★)</name>
+    <desc>DAY 3 OVERNIGHT. Storhojden 1, 682 34 Filipstad. +46 590 60 77 74. bighilllodge.se. Forest lodge, game food, panoramic tower. BOOK AHEAD.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="59.807412" lon="15.728731">
+    <name>NIGHT4: Kolarbyn Eco Lodge, Skinnskatteberg (4.6★)</name>
+    <desc>DAY 4 OVERNIGHT. Skarsjon, 739 92 Skinnskatteberg. +46 70 400 70 53. kolarbyn.se. Moss-roofed huts, no electricity, campfire, canoe lake, hot tub. BOOK WELL AHEAD.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="59.757500" lon="18.706600">
+    <name>DAY5: Norrtalje (last fuel/food)</name>
+    <desc>DAY 5 WAYPOINT. Last stop before Kapellskar. ~140 km from Kolarbyn.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="59.726541" lon="19.072784">
+    <name>DAY5: Kapellskar DFDS Terminal</name>
+    <desc>FERRY 2 DEPART. Vastra Kapellskar 8, 76015 Graddo. Dep 21:00, arr Paldiski 08:30. Runs Tue/Thu/Fri/Sun. Book cabin. dfds.com</desc>
+    <sym>Navaid, Amber</sym>
+  </wpt>
+
+  <wpt lat="59.349720" lon="24.047500">
+    <name>DAY6: Paldiski North Port (ferry arrive)</name>
+    <desc>FERRY 2 ARRIVE. Peetri 11, 76805 Paldiski, Estonia. Arrive ~08:30. Head southwest along Estonian coast.</desc>
+    <sym>Navaid, Amber</sym>
+  </wpt>
+
+  <wpt lat="58.943000" lon="23.542400">
+    <name>DAY6: Haapsalu (castle/lunch)</name>
+    <desc>DAY 6 WAYPOINT. Medieval Bishops Castle. Lunch on the waterfront. ~80 km from Paldiski.</desc>
+    <sym>Scenic Area</sym>
+  </wpt>
+
+  <wpt lat="58.402683" lon="24.460188">
+    <name>NIGHT6: Fishing Village, Parnu (4.4★)</name>
+    <desc>DAY 6 OVERNIGHT. Uus-Sauga tn 62, 80033 Parnu, Estonia. +372 5626 3400. Eco cabins, sauna, hot tub, riverside fish restaurant. ~280 km from Paldiski. BOOK AHEAD.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="58.466732" lon="24.985920">
+    <name>DAY7: Soomaa National Park (bog walk)</name>
+    <desc>DAY 7 WAYPOINT. Europe's largest bog. Wooden boardwalks, ancient wetlands. 1-2h stop. Visitor centre at Riisa. ~40 km from Parnu.</desc>
+    <sym>Scenic Area</sym>
+  </wpt>
+
+  <wpt lat="57.332055" lon="25.212301">
+    <name>DAY7: Gauja National Park, Latvia (scenic stop)</name>
+    <desc>DAY 7 WAYPOINT. Latvia's largest national park. Sandstone cliffs, Gauja river valley, pine forest roads. Cesis medieval castle nearby. 4.7 stars / 11,264 reviews. ~160 km from Soomaa. NO RIGA DETOUR - pure nature routing.</desc>
+    <sym>Scenic Area</sym>
+  </wpt>
+
+  <wpt lat="57.227226" lon="24.397513">
+    <name>NIGHT7: Reborn Cabins, Saulkrasti, Latvia (4.6★)</name>
+    <desc>DAY 7 OVERNIGHT. Zviguli, Saulkrastu pagasts, LV-2160, Latvia. +371 22 415 521. airbnb.com/h/reborn-cabins. Forest cabins on Baltic coast. Sauna. ~220 km from Parnu (via Soomaa and Gauja).</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="56.505000" lon="25.425000">
+    <name>DAY8: Latvia/Lithuania border (fuel)</name>
+    <desc>DAY 8 WAYPOINT. Fuel stop before Vilnius. ~130 km from Saulkrasti.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="54.677792" lon="25.279700">
+    <name>NIGHT8: Downtown Forest Hostel, Vilnius (4.5★)</name>
+    <desc>DAY 8 OVERNIGHT. Paupio g. 31A, 11341 Vilnius, Lithuania. +370 686 84523. downtownforest.lt. Forest hostel, bar, kitchen. Walk to baroque old town. ~310 km from Saulkrasti.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="54.250000" lon="24.050000">
+    <name>DAY9: Suwalki border Poland (fuel)</name>
+    <desc>DAY 9 WAYPOINT. Cross into Poland. Fuel before forest track. ~130 km from Vilnius.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="53.867398" lon="23.061646">
+    <name>NIGHT9: Forester III (Lesnik III), Augustow (4.3★)</name>
+    <desc>DAY 9 OVERNIGHT. Strekowizna 1a, 16-304, Poland. +48 508 544 786. lesnik3.pl. Forest resort on Lake Biale. Sandy beach, blueberry forest. BOOK AHEAD.</desc>
+    <sym>Lodging</sym>
+  </wpt>
+
+  <wpt lat="52.406374" lon="20.952406">
+    <name>DAY10: Warsaw bypass S8/S61 (fuel)</name>
+    <desc>DAY 10 WAYPOINT. Use S8/S61 to bypass Warsaw. Fuel stop. ~160 km from Augustow.</desc>
+    <sym>Fuel</sym>
+  </wpt>
+
+  <wpt lat="52.520000" lon="13.405000">
+    <name>FINISH: Berlin - Grand Circle Complete</name>
+    <desc>DAY 10 END. Grand circle complete. ~3,137 km total. 6 countries, 11 days, BMW R 1300 GS.</desc>
+    <sym>Flag, Red</sym>
+  </wpt>
+
+  <!-- ============================================================
+       ROUTE — for Garmin / Calimoto turn-by-turn
+       ============================================================ -->
+
+  <rte>
+    <name>Grand Circle Berlin-TET Sweden-Baltics-Berlin 11 days</name>
+    <desc>Full 11-day route. Riga bypassed via Gauja NP. Ferry sections are sea crossings - device will skip. TET Sweden load separately from transeurotrail.org/sweden.</desc>
+
+    <rtept lat="52.5200" lon="13.4050"><name>START: Berlin</name></rtept>
+    <rtept lat="54.15168" lon="12.10058"><name>FERRY1 DEPART: Rostock</name></rtept>
+    <rtept lat="55.373179" lon="13.154197"><name>FERRY1 ARRIVE: Trelleborg</name></rtept>
+    <rtept lat="56.029300" lon="14.156700"><name>NIGHT1: Kristianstad</name></rtept>
+    <rtept lat="56.879004" lon="14.805800"><name>DAY2: Vaxjo</name></rtept>
+    <rtept lat="57.929000" lon="13.936800"><name>NIGHT2: Julared Glamping</name></rtept>
+    <rtept lat="59.275300" lon="15.213400"><name>DAY3: Orebro</name></rtept>
+    <rtept lat="59.875500" lon="15.000500"><name>DAY3: Kopparberg</name></rtept>
+    <rtept lat="59.731542" lon="14.198224"><name>NIGHT3: Big Hill Lodge Filipstad</name></rtept>
+    <rtept lat="59.807412" lon="15.728731"><name>NIGHT4: Kolarbyn Eco Lodge</name></rtept>
+    <rtept lat="59.757500" lon="18.706600"><name>DAY5: Norrtalje</name></rtept>
+    <rtept lat="59.726541" lon="19.072784"><name>FERRY2 DEPART: Kapellskar</name></rtept>
+    <rtept lat="59.349720" lon="24.047500"><name>FERRY2 ARRIVE: Paldiski</name></rtept>
+    <rtept lat="58.943000" lon="23.542400"><name>DAY6: Haapsalu</name></rtept>
+    <rtept lat="58.402683" lon="24.460188"><name>NIGHT6: Fishing Village Parnu</name></rtept>
+    <rtept lat="58.466732" lon="24.985920"><name>DAY7: Soomaa NP</name></rtept>
+    <rtept lat="57.332055" lon="25.212301"><name>DAY7: Gauja NP Latvia</name></rtept>
+    <rtept lat="57.227226" lon="24.397513"><name>NIGHT7: Reborn Cabins Saulkrasti</name></rtept>
+    <rtept lat="56.505000" lon="25.425000"><name>DAY8: LV/LT Border</name></rtept>
+    <rtept lat="54.677792" lon="25.279700"><name>NIGHT8: Forest Hostel Vilnius</name></rtept>
+    <rtept lat="54.250000" lon="24.050000"><name>DAY9: Suwalki border</name></rtept>
+    <rtept lat="53.867398" lon="23.061646"><name>NIGHT9: Forester III Augustow</name></rtept>
+    <rtept lat="52.406374" lon="20.952406"><name>DAY10: Warsaw bypass</name></rtept>
+    <rtept lat="52.520000" lon="13.405000"><name>FINISH: Berlin</name></rtept>
+  </rte>
+
+</gpx>

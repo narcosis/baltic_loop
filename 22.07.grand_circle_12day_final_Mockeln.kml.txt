@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Grand Circle — 13 Days · Berlin · Sweden · Baltics · Poland · Berlin</name>
+  <description>BMW R 1300 GS · Solo · End of May · 100% Tarmac · Day 0 departure + 11 riding days + 1 rest day Masuria · Max ~290 km/day</description>
+
+  <!-- ═══ STYLES ═══ -->
+  <Style id="home"><IconStyle><scale>1.3</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-stars.png</href></Icon></IconStyle><LabelStyle><scale>1.0</scale></LabelStyle></Style>
+  <Style id="overnight"><IconStyle><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/orange-stars.png</href></Icon></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>
+  <Style id="rest"><IconStyle><scale>1.3</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-stars.png</href></Icon></IconStyle><LabelStyle><scale>1.0</scale></LabelStyle></Style>
+  <Style id="nature"><IconStyle><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle><LabelStyle><scale>0.85</scale></LabelStyle></Style>
+  <Style id="ferry"><IconStyle><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-square.png</href></Icon></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>
+  <Style id="waypoint"><IconStyle><scale>0.85</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-circle.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="road_line"><LineStyle><color>ff2a83c8</color><width>4</width></LineStyle></Style>
+  <Style id="ferry_line"><LineStyle><color>ffaa6622</color><width>3</width></LineStyle></Style>
+
+  <!-- ═══════════════════════════════════════
+       PINS — all placemarks flat, no folders
+  ═══════════════════════════════════════ -->
+
+  <!-- START / FINISH -->
+  <Placemark>
+    <name>🏁 Berlin — Start &amp; Finish</name>
+    <description>Day 0 departure (afternoon). Pick up bike, ride to Rostock (~230 km). Board TT-Line 21:30. Also the trip end on Day 12.</description>
+    <styleUrl>#home</styleUrl>
+    <Point><coordinates>13.4050,52.5200,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 0 -->
+  <Placemark>
+    <name>⛴️ Rostock — TT-Line Ferry Terminal (board 21:30)</name>
+    <description>Zum Fährterminal 1, 18147 Rostock. Arrive port by 20:00. Book a cabin. Dep 21:30, arr Trelleborg ~07:30. ttline.com</description>
+    <styleUrl>#ferry</styleUrl>
+    <Point><coordinates>12.10058,54.15168,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 1 — SWEDEN -->
+  <Placemark>
+    <name>⛴️ Trelleborg — TT-Line Terminal (arrive ~07:30, Day 1)</name>
+    <description>Roll off ~07:30. Head northeast on Route 13 toward Söderåsen NP ~60 km.</description>
+    <styleUrl>#ferry</styleUrl>
+    <Point><coordinates>13.15420,55.37318,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌲 Söderåsen NP — Skåne's Grand Canyon (Day 1)</name>
+    <description>Kopparhatten viewpoint — 150m above a 90m-deep beech ravine. Naturum at Skäralid off Route 13. Allow 1h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>13.2500,56.0200,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>⛽ Älmhult — Fuel (Day 1)</name>
+    <description>IKEA's birthplace. Fuel stop before Store Mosse.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>14.1360,56.5510,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌿 Store Mosse NP — Sweden's Largest Bog (Day 1)</name>
+    <description>Naturum off Route 27 near Hillerstorp. Boardwalks over cotton grass and ancient wetland. Allow 45–60 min.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>13.9200,57.2000,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏞️ Gränna — optional evening excursion from Jönköping (Day 1)</name>
+    <description>30 km north of Jönköping on the Vättern east shore. Peppermint candy village, lake views. Ride up for the evening from Jönköping — not on the main route line.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>14.4609,58.0187,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 1 — Lakeside cabin, Jönköping area</name>
+    <description>Southern tip of Lake Vättern. Search "stuga Jönköping" or "Vättern cabin" on booking.com.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>14.1618,57.7826,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 2 -->
+  <Placemark>
+    <name>⛽ Karlsborg — Fuel &amp; fortress (Day 2)</name>
+    <description>~90 km from Jönköping. Narrowest point between lakes Vänern and Vättern. Enormous 19th-century fortress. Fuel before Tiveden.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>14.5024,58.5350,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌲 Tiveden NP — Southern Sweden's Wildest Forest (Day 2)</name>
+    <description>Glacial boulders to 10m, crevice valleys, wilderness lakes. Entrance at Stenkällegården, 27 km north of Karlsborg on Road 49. Trollkyrka loop ~1h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>14.5700,58.8200,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 2 — Lake Möckeln cabin area</name>
+    <description>Search "stuga Örebro" or "cabin Bergslagen" on booking.com.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>15.1400,58.9000,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 3 -->
+  <Placemark>
+    <name>🏞️ Nora — Road of Three Lakes, Bergslagen (Day 3)</name>
+    <description>Route 244 through the heart of old Bergslagen iron country, past lakes Norasjön, Fåsjön and Usken. 18th-century ironworks, miners' homesteads. Celebrated Swedish motorcycle road — all tarmac. Ice cream stop in Nora.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>15.0438,59.5207,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>⛽ Kopparberg — Fuel (Day 3)</name>
+    <description>Classic Bergslagen mining village. Last fuel before Kolarbyn.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>15.0005,59.8755,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 3 — Kolarbyn Eco Lodge, Skinnskatteberg</name>
+    <description>★★★★½ 4.6 · Moss-roofed forest huts on a canoe lake. No electricity. Campfire, wood-fired hot tub, sauna, forest pantry. The most memorable night of the trip. +46 70 400 70 53 · kolarbyn.se — BOOK EARLY.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>15.7287,59.8074,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 4 -->
+  <Placemark>
+    <name>🏞️ Lake Mälaren north shore — Västerås (Day 4)</name>
+    <description>E18/Route 55 along Sweden's third-largest lake. Viking burial mounds visible from the road.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>16.5448,59.6091,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏛️ Uppsala — Cathedral &amp; lunch (Day 4)</name>
+    <description>Sweden's oldest university city. Scandinavia's largest Gothic cathedral. Old town along the Fyris river for lunch. Gamla Uppsala Viking burial mounds just north. Allow 1h.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>17.6389,59.8586,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>☕ Norrtälje — Last fuel &amp; stock up (Day 4)</name>
+    <description>Last food/fuel before Kapellskär. Allow 45 min.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>18.7066,59.7575,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>⛴️ Kapellskär — DFDS Ferry Terminal (Day 4, arrive by 19:30)</name>
+    <description>Västra Kapellskär 8, 76015 Gräddö. Check-in closes 1h before dep. Free parking Area A. Dep 21:00. Operates Tue/Thu/Fri/Sun ONLY — this date locks the whole schedule.</description>
+    <styleUrl>#ferry</styleUrl>
+    <Point><coordinates>19.0728,59.7265,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 5 — ESTONIA -->
+  <Placemark>
+    <name>⛴️ Paldiski North Port — arrive 08:30 (Day 5)</name>
+    <description>Peetri 11, 76805 Paldiski. 45 km west of Tallinn. Pakri Peninsula cliffs are 5 km from the terminal — ride the peninsula loop before heading south.</description>
+    <styleUrl>#ferry</styleUrl>
+    <Point><coordinates>24.0475,59.3497,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌊 Pakri Peninsula Cliffs — first stop (Day 5, ~5 km from port)</name>
+    <description>Estonia's most dramatic coastal scenery, almost at the ferry terminal. Limestone cliffs 20–25m above the Baltic. Peninsula loop ~20 km on smooth tarmac. Views to Finland on clear days. Allow 45 min. GPS: 59.38, 23.97.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>23.9700,59.3800,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏰 Haapsalu — Medieval castle &amp; lunch (Day 5)</name>
+    <description>~80 km from Paldiski. Best-preserved episcopal fortress in the Baltics. Allow 1h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>23.5424,58.9430,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🦅 Matsalu National Park (Day 5)</name>
+    <description>Ramsar-listed coastal wetland between Haapsalu and Pärnu. Over 2 million migrating birds in spring. 8 birdwatching towers. Park road runs along Matsalu Bay. GPS: 58.72, 23.58.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>23.5800,58.7200,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 5 — Tuulingu Guest House, Matsalu National Park</name>
+    <description>Renovated farm barn directly on Matsalu Bay shore. Birdwatching tower 30m from door. Sleep inside the national park. Haeska, Lääne-Nigula Parish, Estonia. GPS: 58.72, 23.58. booking.com — "Tuulingu Guest House Haeska". BOOK AHEAD.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>23.5800,58.7200,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 6 — ESTONIA + LATVIA -->
+  <Placemark>
+    <name>🌿 Soomaa NP — Europe's Largest Raised Bog (Day 6)</name>
+    <description>~40 km from Pärnu. Riisa visitor centre on paved road. 11,000-year wetland boardwalk. Allow 1–2h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>24.9859,58.4667,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌲 Gauja NP — Sandstone River Valley (Day 6)</name>
+    <description>~160 km from Soomaa. Sigulda overlook: deep wooded valley, medieval castles on both sides. ⭐4.7 / 11,264 reviews.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>25.2123,57.3321,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 6 — Treehouse Čiekurs, Gauja National Park</name>
+    <description>Pine treehouse 5–6m up on Lake Ninieris shore, 3 km from Cēsis inside Gauja NP. Walking trails to Ērgļu cliffs and Gauja river. Sleep inside the national park. Airbnb — "Treehouse Čiekurs Cēsis". BOOK EARLY — 2 treehouses only. GPS: ~57.32, 25.28.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>25.2800,57.3200,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 7 — LATVIA + LITHUANIA -->
+  <Placemark>
+    <name>⛽ Riga bypass — fuel (Day 7)</name>
+    <description>A5/A8 ring road bypasses Riga entirely. Fuel on the bypass before heading south into Lithuania. GPS: 56.92, 24.10.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>24.1000,56.9200,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>✝️ Hill of Crosses — Kryžių Kalnas (Day 7)</name>
+    <description>100,000+ crosses. Rebuilt overnight 3 times after Soviet bulldozing. 12 km north of Šiauliai on paved road. Allow 1h. One of the most powerful places in Europe.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>23.4167,56.0153,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 7 — Yurt Village, Lake Medinis, Kurtuvėnai Regional Park</name>
+    <description>All-season yurts with fireplace beside Lake Medinis, Kurtuvėnai Regional Park, Lithuania. Sauna, hot tub, dark skies. Between Šiauliai and Kaunas. Airbnb — "Yurt Village Kurtuvėnai". GPS: ~55.85, 22.60.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>22.6000,55.8500,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 8 — LITHUANIA -->
+  <Placemark>
+    <name>🏙️ Kaunas — UNESCO Modernism &amp; lunch (Day 8)</name>
+    <description>~90 km from Kurtuvėnai. Lithuania's 2nd city. World's largest concentration of interwar Modernist architecture (UNESCO). Laisvės Alėja for lunch. Allow 1h.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>23.9036,54.8985,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏰 Trakai Island Castle (Day 8)</name>
+    <description>~90 km from Kaunas. Gothic island fortress on Lake Galvė — most photogenic sight in the Baltics. Allow 2h: castle, lakeshore walk, kibinai pastries. Overnight here tonight. GPS: 54.652, 24.935.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>24.9347,54.6524,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 8 — Slėnis Trakai, lakeside cabin on Lake Galvė</name>
+    <description>Cabins on Lake Galvė with direct view of Trakai Island Castle. Private beach, kayak/boat rental, sauna. Sleep with the castle in view. slenis.lt GPS: 54.65, 24.94.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>24.9400,54.6500,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 9 — INTO POLAND / MASURIA -->
+  <Placemark>
+    <name>🛂 Budzisko — Lithuania/Poland border (Day 9)</name>
+    <description>~170 km from Vilnius. Main Via Baltica crossing. Rolling Suwałki highlands beyond.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>23.0400,54.3100,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌊 Augustów — Canal &amp; fuel (Day 9)</name>
+    <description>~25 km into Poland. 19th-century Augustów Canal, original hand-operated locks still working. Fuel here.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>22.9786,53.8435,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏞️ Lake Śniardwy &amp; Giżycko — Masuria (Day 9)</name>
+    <description>~80 km west of Augustów. Poland's largest lake. Rotating swing bridge, fortress ruins, extraordinary light in late May.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>21.7614,54.0383,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙🌙 Nights 9+10 — Lakeside cabin, Giżycko — REST STOP (2 nights)</name>
+    <description>Choose a lake-access cabin with jetty. Search "cabin Giżycko lake" or "agroturystyka Mazury" on booking.com. BOOK EARLY — fills fast in late May.</description>
+    <styleUrl>#rest</styleUrl>
+    <Point><coordinates>21.7614,54.0383,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 10 — REST DAY EXCURSIONS -->
+  <Placemark>
+    <name>🏛️ Wolf's Lair (Wilczy Szaniec) — Day 10 rest day excursion</name>
+    <description>25 km from Giżycko near Kętrzyn. Hitler's WWII Eastern Front HQ. ~200 concrete bunker ruins in pine forest. Stauffenberg's July 1944 assassination attempt site. Tickets at gate. Allow 2–2.5h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>21.4886,54.0772,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏰 Boyen Fortress &amp; Swing Bridge — Day 10 afternoon</name>
+    <description>19th-century Prussian star fortress. Łuczański Canal swing bridge — manually rotated since 1889, only one in Poland. Allow 1.5h.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>21.7580,54.0395,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 11 — MASURIA TO BYDGOSZCZ -->
+  <Placemark>
+    <name>🏞️ Mrągowo — Masurian lake chain (Day 11)</name>
+    <description>~30 km from Giżycko. Road threads between lakes Niegocin, Śniardwy, Mikołajskie. Morning mist on the water.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>21.3021,53.8651,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏰 Olsztyn — Gothic old town &amp; lunch (Day 11)</name>
+    <description>~70 km from Mrągowo. Warmia's capital. 14th-century castle where Copernicus worked. Market square for lunch. Allow 1h.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>20.4942,53.7784,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌊 Brodnica — Drwęca river loops (Day 11)</name>
+    <description>~100 km from Olsztyn. Medieval town nearly encircled by the Drwęca river. Gothic tower. Fuel here.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>19.3990,53.2600,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌙 Night 11 — The Enclave, Brodnica Lake District</name>
+    <description>Lakeside cabin in the Brodnica Lake District landscape park — kayaks, SUP boards, hot tub and fire pit on the water's edge. Between Brodnica and Nowe Miasto Lubawskie. Airbnb — search "The Enclave Brodnica" or "lakeside cabin Brodnickie Pojezierze". GPS: ~53.30, 19.40.</description>
+    <styleUrl>#overnight</styleUrl>
+    <Point><coordinates>19.4000,53.3000,0</coordinates></Point>
+  </Placemark>
+
+  <!-- DAY 12 — HOME -->
+  <Placemark>
+    <name>⛽ Piła — Noteć valley &amp; fuel (Day 12)</name>
+    <description>~120 km from the Brodnica Lake District overnight. Broad Noteć river floodplain, birch forests. Last fuel before Drawieński NP.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>16.7383,53.1513,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🌲 Drawieński NP — Last Forest Before Berlin (Day 12)</name>
+    <description>Poland's most westerly NP. Drawa river oxbows, spring-fed clear lakes. Road Drawno→Człopa is smooth and winding — 20 km of forest riding. Almost unknown outside Poland.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>15.7500,53.1500,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🛣️ Gorzów Wielkopolski — A2 junction &amp; last Poland fuel (Day 12)</name>
+    <description>~50 km from Drawieński NP. Join A2/E30 westbound. Last fuel before German border at Świecko/Frankfurt Oder. ~120 km to Berlin.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>15.2369,52.7325,0</coordinates></Point>
+  </Placemark>
+
+  <!-- ═══════════════════════════════════════
+       ROUTE LINES — all flat, no folders
+  ═══════════════════════════════════════ -->
+
+  <Placemark>
+    <name>Day 0: Berlin → Rostock</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      13.4050,52.5200,0
+      12.1006,54.1517,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Ferry 1: Rostock → Trelleborg (sea)</name>
+    <styleUrl>#ferry_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      12.10058,54.15168,0
+      13.15420,55.37318,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 1: Trelleborg → Söderåsen → Store Mosse → Jönköping</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      13.1542,55.3732,0
+      13.2500,56.0200,0
+      14.1360,56.5510,0
+      13.9200,57.2000,0
+      14.1618,57.7826,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 2: Jönköping → Karlsborg → Tiveden NP → Lake Möckeln</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      14.1618,57.7826,0
+      14.5024,58.5350,0
+      14.5700,58.8200,0
+      15.1400,58.9000,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 3: Lake Möckeln → Nora → Kopparberg → Kolarbyn</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      15.1400,58.9000,0
+      15.0438,59.5207,0
+      15.0005,59.8755,0
+      15.7287,59.8074,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 4: Kolarbyn → Västerås → Uppsala → Norrtälje → Kapellskär</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      15.7287,59.8074,0
+      16.5448,59.6091,0
+      17.6389,59.8586,0
+      18.7066,59.7575,0
+      19.0728,59.7265,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Ferry 2: Kapellskär → Paldiski (sea, overnight)</name>
+    <styleUrl>#ferry_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      19.0728,59.7265,0
+      24.0475,59.3497,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 5: Paldiski → Pakri Cliffs → Haapsalu → Matsalu NP</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      24.0475,59.3497,0
+      23.9700,59.3800,0
+      23.5424,58.9430,0
+      23.5800,58.7200,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 6: Matsalu NP → Soomaa NP → Cēsis → Gauja NP treehouse</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      23.5800,58.7200,0
+      24.9859,58.4667,0
+      25.2700,57.3121,0
+      24.8557,57.1521,0
+      25.2800,57.3200,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 7: Cēsis → Gauja backroads → Riga bypass → Hill of Crosses → Kurtuvėnai</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      25.2800,57.3200,0
+      24.8500,57.1000,0
+      24.1000,56.9200,0
+      23.4167,56.0153,0
+      22.6000,55.8500,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 8: Kurtuvėnai → Kaunas → Trakai (overnight Slėnis)</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      22.6000,55.8500,0
+      23.9036,54.8985,0
+      24.9347,54.6524,0
+      24.9400,54.6500,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>🌆 Vilnius — morning optional stop (Day 9)</name>
+    <description>28 km from Trakai. Gediminas Castle hill panorama, Gates of Dawn, Užupis. 1h walk if not visited last evening. Fuel up before heading southeast to the border. GPS: 54.687, 25.280.</description>
+    <styleUrl>#waypoint</styleUrl>
+    <Point><coordinates>25.2797,54.6872,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>🏞️ Suwałki Landscape Park — scenic highland roads (Day 9)</name>
+    <description>Northern Poland's most dramatic landscape. Take the road through Smolniki past Lake Hańcza (Poland's deepest lake, 108m) and lakes Szurpiły, Jaczno. Morainic hills and glacial lakes — nothing like flat Poland. +10 km vs main highway. GPS: 54.07, 22.87.</description>
+    <styleUrl>#nature</styleUrl>
+    <Point><coordinates>22.8700,54.0700,0</coordinates></Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 9: Trakai → Vilnius → Budzisko → Suwałki Highlands → Augustów → Giżycko</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      24.9400,54.6500,0
+      25.2797,54.6872,0
+      23.0400,54.3100,0
+      22.8700,54.0700,0
+      22.9786,53.8435,0
+      21.7614,54.0383,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 10: Wolf's Lair excursion (rest day, no main riding)</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      21.7614,54.0383,0
+      21.4886,54.0772,0
+      21.7614,54.0383,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 11: Giżycko → Mrągowo → Olsztyn → Brodnica Lake District</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      21.7614,54.0383,0
+      21.3021,53.8651,0
+      20.4942,53.7784,0
+      19.3990,53.2600,0
+      19.4000,53.3000,0
+    </coordinates></LineString>
+  </Placemark>
+
+  <Placemark>
+    <name>Day 12: Brodnica Lake District → Piła → Drawieński NP → Gorzów → Berlin</name>
+    <styleUrl>#road_line</styleUrl>
+    <LineString><tessellate>1</tessellate><coordinates>
+      19.4000,53.3000,0
+      16.7383,53.1513,0
+      15.7500,53.1500,0
+      15.2369,52.7325,0
+      13.4050,52.5200,0
+    </coordinates></LineString>
+  </Placemark>
+
+</Document>
+</kml>

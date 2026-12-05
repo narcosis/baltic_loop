@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Grand Circle — 10 Days · Baltic Loop Road Trip</name>
+    <description>Berlin → Sweden → Baltics → Poland → Berlin · BMW R 1300 GS · ~2,380 km riding + 2 ferries · 100% tarmac</description>
+
+    <!-- ═══════════════════════════ STYLES ═══════════════════════════ -->
+    <Style id="route-road">
+      <LineStyle><color>ff2a8cc8</color><width>4</width></LineStyle>
+    </Style>
+    <Style id="route-ferry">
+      <LineStyle><color>ffaa8800</color><width>3</width><gx:outerWidth>1</gx:outerWidth></LineStyle>
+    </Style>
+    <Style id="pin-start">
+      <IconStyle><color>ff00cc00</color><scale>1.2</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/go.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-overnight">
+      <IconStyle><color>ff0055ff</color><scale>1.0</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-nature">
+      <IconStyle><color>ff007700</color><scale>1.0</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-ferry">
+      <IconStyle><color>ff880000</color><scale>1.0</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-waypoint">
+      <IconStyle><color>ffaaaaaa</color><scale>0.8</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-circle.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-rest">
+      <IconStyle><color>ffcc00cc</color><scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href></Icon>
+      </IconStyle>
+    </Style>
+    <Style id="pin-finish">
+      <IconStyle><color>ff0000cc</color><scale>1.2</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/stop.png</href></Icon>
+      </IconStyle>
+    </Style>
+
+    <!-- ═══════════════════════════ WAYPOINTS ═══════════════════════════ -->
+
+    <!-- DAY 1 -->
+    <Folder>
+      <name>Day 1 — Berlin → Rostock → Ferry → Söderåsen → Kristianstad</name>
+
+      <Placemark>
+        <name>🟢 Berlin — Depart</name>
+        <description>Start of Grand Circle. A10/A19 north ~230 km to Rostock, ~2.5h motorway.</description>
+        <styleUrl>#pin-start</styleUrl>
+        <Point><coordinates>13.4050,52.5200,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>⛴️ Rostock — TT-Line Ferry Terminal</name>
+        <description>Zum Fährterminal 1, 18147 Rostock. Check-in opens ~3h before departure. Book midday sailing → arrive Trelleborg ~17:00. ttline.com</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <Point><coordinates>12.1006,54.1517,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🚢 Ferry 1: Rostock → Trelleborg (TT-Line, ~6h, ~310 km)</name>
+        <description>~6 hour crossing. Multiple daily departures. Book midday sailing.</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>12.1006,54.1517,0 13.1542,55.3732,0</coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>🛬 Trelleborg — Roll off ferry, head northeast</name>
+        <description>Norra Nyhamnsgatan 1b, 23161 Trelleborg. Route 13 northeast toward Skäralid ~60 km. Gravel-free from the first metre.</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <Point><coordinates>13.1542,55.3732,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌲 Söderåsen National Park — Skåne's Grand Canyon</name>
+        <description>⭐ 4.8 — One of Northern Europe's largest ancient deciduous forests. Kopparhatten viewpoint: 150m above a 90m-deep ravine. Naturum at Skäralid is right off Route 13. Allow 1–1.5h.</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>13.2850,56.0150,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 1 — Stuga near Kristianstad</name>
+        <description>Many well-rated stugor around Lake Ivösjön and Kristianstad wetlands. ~70 km from Söderåsen via Route 13. Search "stuga Kristianstad" on booking.com.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>14.1600,56.0300,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 2 -->
+    <Folder>
+      <name>Day 2 — Kristianstad → Store Mosse NP → Lake Vättern → Jönköping (~260 km)</name>
+
+      <Placemark>
+        <name>⛽ Älmhult — Fuel stop (~80 km from Kristianstad)</name>
+        <description>Small Småland town. IKEA was founded here — the original store is a quietly amusing landmark. Good fuel stop.</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>14.1360,56.5510,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌿 Store Mosse National Park — Sweden's Largest Bog South of Lapland</name>
+        <description>⭐ 4.7 — A vast otherworldly wetland. Wooden boardwalks through cotton grass and dwarf birch; cranes, ospreys, white-tailed eagles. Naturum off Route 27 near Hillerstorp. Allow 45–60 min.</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>13.9800,57.1000,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏞️ Lake Vättern east shore — Gränna to Jönköping</name>
+        <description>Sweden's second-largest lake. Road hugs the eastern shoreline through Gränna — home of Swedish peppermint rock candy — past Ekopark Omberg nature reserve. Exceptional lake views in late afternoon light.</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>14.4609,58.0187,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 2 — Lakeside cabin, Jönköping area</name>
+        <description>Jönköping sits at the southern tip of Lake Vättern. 57.7826°N 14.1618°E. Search "stuga Jönköping" or "Vättern cabin" on booking.com.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>14.1618,57.7826,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 3 -->
+    <Folder>
+      <name>Day 3 — Jönköping → Tiveden NP → Road of Three Lakes → Big Hill Lodge (~280 km)</name>
+
+      <Placemark>
+        <name>⛽ Karlsborg — Fuel &amp; fortress (~90 km)</name>
+        <description>Where lakes Vänern and Vättern are barely 50 km apart. The 19th-century fortress is absurdly large for such a small town. Fuel then north on Road 49.</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>14.5024,58.5350,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌲 Tiveden National Park — Southern Sweden's Wildest Forest</name>
+        <description>⭐ 4.8 — Chaotic glacial boulders up to 10m high, narrow crevice valleys, deep wilderness lakes. Road 49 from Karlsborg, 27 km. Walk the 1h Trollkyrka loop through boulder fields. Completely unlike anything in the Baltics.</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>14.6500,58.8500,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏞️ Road of Three Lakes — Bergslagen, Route 244</name>
+        <description>Tre Sjöars Väg — celebrated Swedish motorcycle road through old Bergslagen iron district past lakes Norasjön, Fåsjön and Usken. 18th-century ironworks, dense forest. End in Nora for ice cream. All tarmac, all curves.</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>15.0667,59.5207,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 3 — Big Hill Lodge, Filipstad</name>
+        <description>⭐ 4.6 · 1,034 reviews. Storhöjden 1, 682 34 Filipstad, Sweden. 59.7315°N 14.1982°E. Exceptional forest lodge — locally sourced wild boar and game, tower panorama. +46 590 60 77 74 · bighilllodge.se ⚠ Book ahead.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>14.1982,59.7315,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 4 -->
+    <Folder>
+      <name>Day 4 — Filipstad → Lake Mälaren → Norrtälje → Kapellskär Ferry (~290 km + 557 km sea)</name>
+
+      <Placemark>
+        <name>🏞️ Lake Mälaren north shore — Västerås to Enköping</name>
+        <description>E18/Route 55 along Lake Mälaren's northern shore. Gentle curves, forested shore, occasional Viking burial mounds visible from the road.</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>16.5448,59.6091,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>☕ Norrtälje — Fuel, last lunch, stock up</name>
+        <description>Charming harbour town on the edge of the Stockholm archipelago. Last good food and fuel before the port. Small harbour, excellent bakeries. Allow 45 min. Stock up for the ferry crossing. 59.7575°N 18.7066°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>18.7066,59.7575,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>⛴️ Kapellskär — DFDS Terminal</name>
+        <description>Västra Kapellskär 8, 76015 Gräddö. Check-in closes 1h before departure. Free 12h parking Area A. Arrive by 19:30 at the latest. Dep. 21:00.</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <Point><coordinates>19.0728,59.7265,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🚢 Ferry 2: Kapellskär → Paldiski OVERNIGHT (DFDS, ~10h, 557 km)</name>
+        <description>Dep. 21:00 · Arr. 08:30. Book a cabin. Operates Tue/Thu/Fri/Sun only — Day 4 date must match a sailing. dfds.com ⚠ Book early, May fills quickly.</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>19.0728,59.7265,0 24.0475,59.3497,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 5 -->
+    <Folder>
+      <name>Day 5 — Paldiski → Haapsalu → Pärnu (~280 km, Estonia)</name>
+
+      <Placemark>
+        <name>🛬 Paldiski North Port — Arrive 08:30</name>
+        <description>Peetri 11, 76805 Paldiski. 45 km west of Tallinn. Head southwest along the coast on quiet Route 10/11 — pine forest right to the sea edge.</description>
+        <styleUrl>#pin-ferry</styleUrl>
+        <Point><coordinates>24.0475,59.3497,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏰 Haapsalu — Medieval castle &amp; lunch (~80 km)</name>
+        <description>One of the best-preserved medieval episcopal fortresses in the Baltic states. Lovely coastal promenade. Good 1h stop for lunch and a walk around the castle walls. 58.9430°N 23.5424°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>23.5424,58.9430,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 5 — Fishing Village, Pärnu</name>
+        <description>⭐ 4.4 · 365 reviews. Uus-Sauga tn 62, 80033 Pärnu, Estonia. 58.4027°N 24.4602°E. Eco cabins with private sauna and hot tub on the Pärnu river. Catch of the day in riverside restaurant. +372 5626 3400 ⚠ Book ahead.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>24.4602,58.4027,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 6 -->
+    <Folder>
+      <name>Day 6 — Pärnu → Soomaa NP → Gauja NP → Saulkrasti (~220 km)</name>
+
+      <Placemark>
+        <name>🌿 Soomaa National Park — Europe's Largest Raised Bog</name>
+        <description>Visitor centre at Riisa — short paved road. Boardwalks over 11,000 years of continuous wetland formation. Cotton grass, carnivorous plants, utter silence. Allow 1–2h. 58.4667°N 24.9859°E</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>24.9859,58.4667,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌲 Gauja National Park — Latvia's Great River Valley</name>
+        <description>⭐ 4.7 · 11,264 reviews. Sandstone cliffs carved by the Gauja river. Latvia's largest national park. Sigulda overlook: dramatic view down into deep wooded valley, medieval castles on both sides. All paved. Medieval Cēsis castle 15 km further. 57.3321°N 25.2123°E</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>25.2123,57.3321,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 6 — Reborn Cabins, Saulkrasti</name>
+        <description>⭐ 4.6 · 16 reviews. Zvīguļi, Saulkrastu pagasts, LV-2160, Latvia. 57.2272°N 24.3975°E. Forest cabins on Baltic coast north of Riga — sauna, Baltic sea views, peaceful pine forest. +371 22 415 521 · airbnb.com/h/reborn-cabins</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>24.3975,57.2272,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 7 -->
+    <Folder>
+      <name>Day 7 — Saulkrasti → Cape Kolka → Jūrmala → Vilnius (~340 km)</name>
+
+      <Placemark>
+        <name>🌊 Cape Kolka — Where Two Seas Meet</name>
+        <description>Tip of the Courland Peninsula — open Baltic Sea and Gulf of Riga visibly collide in different shades of blue. Slītere National Park lines the P128 approach. Completely deserted in late May. Worth every km of the 60 km detour. 57.7522°N 22.5957°E</description>
+        <styleUrl>#pin-nature</styleUrl>
+        <Point><coordinates>22.5957,57.7522,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏖️ Jūrmala — Baltic beach town &amp; fuel</name>
+        <description>Latvia's seaside resort — white sand beaches 25 km long, charming wooden art nouveau villas, good coffee. 20-min stroll along Jomas iela. Fuel here. 56.9750°N 23.6172°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>23.6172,56.9750,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>⛽ Latvia/Lithuania border area — Fuel top-up</name>
+        <description>Good fuel stop before Vilnius. Roads improve noticeably entering Lithuania. 56.5050°N 25.4250°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>25.4250,56.5050,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 7 + 8 — Downtown Forest Hostel, Vilnius</name>
+        <description>⭐ 4.5 · 2,828 reviews. Paupio g. 31A, 11341 Vilnius, Lithuania. 54.6778°N 25.2797°E. Forest-concept hostel in Vilnius — outdoor bar, communal kitchen. Bike parks securely. BOOK 2 CONSECUTIVE NIGHTS. +370 686 84523 · downtownforest.lt ⚠ Critical booking.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>25.2797,54.6778,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 8 REST -->
+    <Folder>
+      <name>Day 8 — Vilnius Rest Day (0 km, bike parked)</name>
+
+      <Placemark>
+        <name>☀️ Gates of Dawn → Cathedral Square → Gediminas Castle</name>
+        <description>Start at the Gates of Dawn — only surviving city gate, miraculous icon above the arch. Walk north to Cathedral Square and climb Gediminas Castle Hill for panoramic views. Allow 2.5–3h.</description>
+        <styleUrl>#pin-rest</styleUrl>
+        <Point><coordinates>25.2897,54.6761,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🎨 Užupis Republic — Bohemian Artists' Quarter</name>
+        <description>Micro-state that declared independence in 1997 — own president, passport stamps, constitution in 23 languages on a wall. Cross the Vilnelė river bridge. Murals, sculptures, galleries. 1.5–2h.</description>
+        <styleUrl>#pin-rest</styleUrl>
+        <Point><coordinates>25.2942,54.6833,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏰 Trakai Island Castle (28 km from Vilnius)</name>
+        <description>Most photogenic sight in all three Baltic countries — restored Gothic island castle surrounded entirely by water on Lake Galvė. Drive 28 km on A1, park in Trakai town, walk to the lake. Try kibinai — Karaite pastries unique to Trakai. Lake reflections in May afternoon light are extraordinary. 54.6384°N 24.9340°E</description>
+        <styleUrl>#pin-rest</styleUrl>
+        <Point><coordinates>24.9340,54.6384,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 9 -->
+    <Folder>
+      <name>Day 9 — Vilnius → Suwałki gap → Augustów (~270 km)</name>
+
+      <Placemark>
+        <name>🛂 Lithuania/Poland border — Suwałki gap (~130 km from Vilnius)</name>
+        <description>The 65 km Suwałki gap between Belarus and Kaliningrad — narrowest NATO land connection to the Baltics. Fast smooth road, rolling green landscape. 54.2500°N 24.0500°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>24.0500,54.2500,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>⛽ Suwałki / Augustów — Fuel before forest road</name>
+        <description>Last chance to refuel before the forest approach to Forester III. The approach road is several km of hard-packed forest track. 53.9235°N 23.0325°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>23.0325,53.9235,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🌙 Night 9 — Forester III (Leśnik III), Augustów</name>
+        <description>⭐ 4.3 · 320 reviews. Strękowizna 1a, 16-304, Poland. 53.8674°N 23.0616°E. Hidden deep in Augustów primeval forest on Lake Białe — sandy beach, clear lake, blueberry forest. Total disconnection. +48 508 544 786 · lesnik3.pl ⚠ Book ahead.</description>
+        <styleUrl>#pin-overnight</styleUrl>
+        <Point><coordinates>23.0616,53.8674,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- DAY 10 -->
+    <Folder>
+      <name>Day 10 — Augustów → Masuria Lakes → Warsaw bypass → Berlin (~410 km)</name>
+
+      <Placemark>
+        <name>🏞️ Masuria — Great Masurian Lakes morning ride</name>
+        <description>2,000 lakes connected by rivers and canals. Ride west through Giżycko along the shore to Mrągowo — smooth asphalt, water always visible. Early morning in late May: glassy lake surfaces, white sailing boats, no traffic. One of the most quietly beautiful stretches of the trip. 53.8784°N 21.9374°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>21.9374,53.8784,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🛣️ Warsaw bypass — S8/S61 expressway</name>
+        <description>S61 northwest to S8; bypass Warsaw entirely without entering the city. Continue southwest on A2 toward the German border. 52.4064°N 20.9524°E</description>
+        <styleUrl>#pin-waypoint</styleUrl>
+        <Point><coordinates>20.9524,52.4064,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>🏁 Berlin — Grand Circle Complete</name>
+        <description>~3,247 km total · 100% tarmac · 5 national parks · 2 ferries · 6 countries · 1 island castle · 1 self-declared republic. The R 1300 GS has earned a thorough wash and a few days off.</description>
+        <styleUrl>#pin-finish</styleUrl>
+        <Point><coordinates>13.4050,52.5200,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+
+    <!-- ═══════════════════════════ ROUTE LINES ═══════════════════════════ -->
+
+    <Folder>
+      <name>Route Lines</name>
+
+      <Placemark>
+        <name>Leg 1 — Germany to Sweden (road)</name>
+        <styleUrl>#route-road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            13.4050,52.5200,0
+            12.1006,54.1517,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>Ferry 1 — Rostock → Trelleborg (sea route)</name>
+        <styleUrl>#route-ferry</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            12.1006,54.1517,0
+            13.1542,55.3732,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>Leg 2 — Sweden (Trelleborg → Söderåsen → Kristianstad → Jönköping → Filipstad → Kapellskär)</name>
+        <styleUrl>#route-road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            13.1542,55.3732,0
+            13.2850,56.0150,0
+            14.1600,56.0300,0
+            14.1360,56.5510,0
+            13.9800,57.1000,0
+            14.4609,58.0187,0
+            14.1618,57.7826,0
+            14.5024,58.5350,0
+            14.6500,58.8500,0
+            15.0667,59.5207,0
+            14.1982,59.7315,0
+            16.5448,59.6091,0
+            18.7066,59.7575,0
+            19.0728,59.7265,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>Ferry 2 — Kapellskär → Paldiski (overnight sea route)</name>
+        <styleUrl>#route-ferry</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            19.0728,59.7265,0
+            24.0475,59.3497,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>Leg 3 — Baltic Return (Paldiski → Haapsalu → Pärnu → Soomaa → Gauja → Saulkrasti → Cape Kolka → Jūrmala → Vilnius)</name>
+        <styleUrl>#route-road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            24.0475,59.3497,0
+            23.5424,58.9430,0
+            24.4602,58.4027,0
+            24.9859,58.4667,0
+            25.2123,57.3321,0
+            24.3975,57.2272,0
+            22.5957,57.7522,0
+            23.6172,56.9750,0
+            25.4250,56.5050,0
+            25.2797,54.6778,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+
+      <Placemark>
+        <name>Leg 4 — Poland and Home (Vilnius → Suwałki gap → Augustów → Masuria → Warsaw bypass → Berlin)</name>
+        <styleUrl>#route-road</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            25.2797,54.6778,0
+            24.0500,54.2500,0
+            23.0325,53.9235,0
+            23.0616,53.8674,0
+            21.9374,53.8784,0
+            20.9524,52.4064,0
+            13.4050,52.5200,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+
+  </Document>
+</kml>
