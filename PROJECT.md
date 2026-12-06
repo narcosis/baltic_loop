@@ -12,6 +12,7 @@ This is a solo BMW R 1300 GS trip from Berlin through Sweden, Estonia, Latvia, L
 | --- | --- |
 | [index.html](index.html) | Current complete itinerary and embedded offline map |
 | [Baltic_loop_Full_Trip.kml](Baltic_loop_Full_Trip.kml) | Authoritative combined Google geometry, stops and overnight endpoints for all Days 0–12 |
+| [netlify.toml](netlify.toml) | Optional hosting configuration; publishes index.html only |
 | [Archive](Archive/README.md) | Historical guides and geometry, plus archived Google import packages; not needed to open V11 |
 
 The user authorized synchronization with both Google exports and their combination into one full-trip KML. The combined file is now the only active geographic source; both original exports are preserved unchanged in Archive. Do not restore an archived itinerary as the current route. The newer source replaces the provisional Giżycko/Brodnica final-day outline and its unrouted connector. The user specifically requested V11; earlier instructions to stay on V10 no longer apply.
@@ -24,6 +25,7 @@ There are 12 Google layers, 60 point entries at 49 distinct exact coordinates an
 
     baltic_loop/
     ├── PROJECT.md
+    ├── netlify.toml
     ├── index.html
     ├── Baltic_loop_Full_Trip.kml
     └── Archive/
@@ -153,3 +155,10 @@ The HTML has no runtime build tooling. Temporary authoring/testing scripts are d
 ## Interactive map legend
 
 The short legend labels are native buttons: Coastline, Border, Riding, Ferries, Easy ride, National parks, Landscape park, Overnights, Ports and Stops. Each highlights its own geometry/markers; clicking an active legend item again resets the map. National parks exclude the separate landscape park; Overnights selects land stays, while Ferries selects both crossings and ports. Riding includes the Day 10 loop; Easy ride selects that day alone. Coastline/border highlights use the embedded reference layers. Other controls clear those highlights. On phones, legend selection scrolls the map into view. Buttons work with keyboard activation and remain a static disabled legend without JavaScript. Printing restores full visibility of map features.
+
+
+## Netlify publishing
+
+netlify.toml prepares a dedicated .netlify-publish directory by copying index.html only, then publishes that directory. This is a file-copy step for optional hosting, not a compilation requirement for opening the guide. No npm, framework, server or dependency installation is required. The generated folder is ignored by Git. Archive, source KML and project documentation are not included in the Netlify publish directory; the HTML's embedded downloads remain available.
+
+Commit and push the configuration with the guide. When connecting the GitHub repository to Netlify, select main and leave the base directory blank. Netlify reads the build command and publish directory from netlify.toml. If the UI requires them, use the command from that file and .netlify-publish as the publish directory. Re-deploy an existing site after changing these settings; an older deployment published from the repository root can still contain source/archive files until replaced. Production updates follow pushes to the configured branch. No deployment was performed from this workspace.

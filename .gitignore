@@ -4,3 +4,6 @@
 # Local IDE settings and Finder metadata
 /.idea/
 .DS_Store
+
+# Generated Netlify publishing folder
+/.netlify-publish/

@@ -1,0 +1,4 @@
+# Publish only the self-contained guide; keep source and archive files off the site.
+[build]
+  command = "mkdir -p .netlify-publish && cp index.html .netlify-publish/index.html"
+  publish = ".netlify-publish"
