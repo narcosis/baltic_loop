@@ -4,13 +4,13 @@ Start here for the current itinerary, source hierarchy, structure and editing co
 
 This is a solo BMW R 1300 GS trip from Berlin through Sweden, Estonia, Latvia, Lithuania and Poland, returning to Berlin. The current guide is **V11**, a self-contained offline HTML document with an interactive SVG map and an optional complete Google My Maps overview, a shared Google Earth link and embedded import downloads.
 
-**Double-click [V11](22.07.grand_circle_V11_Mockeln.html) to open it in a browser.** No server, npm, installation, build or deployment is required. The HTML works independently of every other repository file.
+**Double-click [V11](index.html) to open it in a browser.** No server, npm, installation, build or deployment is required. The HTML works independently of every other repository file.
 
 ## Active files and source authority
 
 | File | Role |
 | --- | --- |
-| [22.07.grand_circle_V11_Mockeln.html](22.07.grand_circle_V11_Mockeln.html) | Current complete itinerary and embedded offline map |
+| [index.html](index.html) | Current complete itinerary and embedded offline map |
 | [Baltic_loop_Full_Trip.kml](Baltic_loop_Full_Trip.kml) | Authoritative combined Google geometry, stops and overnight endpoints for all Days 0–12 |
 | [Archive](Archive/README.md) | Historical guides and geometry, plus archived Google import packages; not needed to open V11 |
 
@@ -24,7 +24,7 @@ There are 12 Google layers, 60 point entries at 49 distinct exact coordinates an
 
     baltic_loop/
     ├── PROJECT.md
-    ├── 22.07.grand_circle_V11_Mockeln.html
+    ├── index.html
     ├── Baltic_loop_Full_Trip.kml
     └── Archive/
         ├── README.md
@@ -148,3 +148,8 @@ Accommodation website links open online only when clicked; they are not loaded a
 - Chrome layout coverage spans 320–1440 px at 100%/150% text. Native macOS WebKit is checked at phone width. This is not physical-phone acceptance testing.
 
 The HTML has no runtime build tooling. Temporary authoring/testing scripts are development artifacts. Phone Files/Quick Look previews can restrict JavaScript differently from a full browser.
+
+
+## Interactive map legend
+
+The short legend labels are native buttons: Coastline, Border, Riding, Ferries, Easy ride, National parks, Landscape park, Overnights, Ports and Stops. Each highlights its own geometry/markers; clicking an active legend item again resets the map. National parks exclude the separate landscape park; Overnights selects land stays, while Ferries selects both crossings and ports. Riding includes the Day 10 loop; Easy ride selects that day alone. Coastline/border highlights use the embedded reference layers. Other controls clear those highlights. On phones, legend selection scrolls the map into view. Buttons work with keyboard activation and remain a static disabled legend without JavaScript. Printing restores full visibility of map features.

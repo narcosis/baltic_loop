@@ -1,6 +1,6 @@
 # Historical trip files
 
-These files are retained for provenance and comparison. They are **not the current itinerary or current route sources**. Start with [PROJECT.md](../PROJECT.md) and the [V11 guide](../22.07.grand_circle_V11_Mockeln.html).
+These files are retained for provenance and comparison. They are **not the current itinerary or current route sources**. Start with [PROJECT.md](../PROJECT.md) and the [V11 guide](../index.html).
 
 | File | Reason |
 | --- | --- |
