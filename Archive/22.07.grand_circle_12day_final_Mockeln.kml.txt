@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
   <name>Grand Circle — 13 Days · Berlin · Sweden · Baltics · Poland · Berlin</name>
-  <description>BMW R 1300 GS · Solo · End of May · 100% Tarmac · Day 0 departure + 11 riding days + 1 rest day Masuria · Max ~290 km/day</description>
+  <description>BMW R 1300 GS · Solo · End of May · 100% Tarmac · Day 0 departure + 11 riding days + 1 rest day in Masuria with optional short, easy local riding · 7 national parks · V10 itinerary estimates: ~2,935 km transfer riding + ~867 km ferry = ~3,802 km; optional Day 10 local mileage is additional. Daily mileage estimates require reconciliation with geometry on Days 6, 9 and 12. The HTML itinerary is authoritative for the travel plan; this KML is authoritative for geographic coordinates and route geometry.</description>
 
   <!-- ═══ STYLES ═══ -->
   <Style id="home"><IconStyle><scale>1.3</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-stars.png</href></Icon></IconStyle><LabelStyle><scale>1.0</scale></LabelStyle></Style>
@@ -64,8 +64,8 @@
   </Placemark>
 
   <Placemark>
-    <name>🏞️ Gränna — optional evening excursion from Jönköping (Day 1)</name>
-    <description>30 km north of Jönköping on the Vättern east shore. Peppermint candy village, lake views. Ride up for the evening from Jönköping — not on the main route line.</description>
+    <name>🏞️ Gränna — Lake Vättern east shore (Day 1)</name>
+    <description>Lake Vättern east shore — Gränna to Jönköping. The HTML itinerary describes the east-shore approach through Gränna, with peppermint candy and lake views. This point supplies geographic context; the existing main KML route line does not include this vertex. Consult V10 for the itinerary sequence.</description>
     <styleUrl>#waypoint</styleUrl>
     <Point><coordinates>14.4609,58.0187,0</coordinates></Point>
   </Placemark>
@@ -94,7 +94,7 @@
 
   <Placemark>
     <name>🌙 Night 2 — Lake Möckeln cabin area</name>
-    <description>Search "stuga Örebro" or "cabin Bergslagen" on booking.com.</description>
+    <description>Night 2 near Lake Möckeln (Åmmeberg / Zinkgruvan area). Search "Lake Möckeln cabin", "Åmmeberg stuga" or "Zinkgruvan cabin" on booking.com.</description>
     <styleUrl>#overnight</styleUrl>
     <Point><coordinates>15.1400,58.9000,0</coordinates></Point>
   </Placemark>
@@ -284,7 +284,7 @@
   <!-- DAY 10 — REST DAY EXCURSIONS -->
   <Placemark>
     <name>🏛️ Wolf's Lair (Wilczy Szaniec) — Day 10 rest day excursion</name>
-    <description>25 km from Giżycko near Kętrzyn. Hitler's WWII Eastern Front HQ. ~200 concrete bunker ruins in pine forest. Stauffenberg's July 1944 assassination attempt site. Tickets at gate. Allow 2–2.5h.</description>
+    <description>Optional short, easy local ride from Giżycko and back to the same cabin; no overnight transfer. 25 km from Giżycko near Kętrzyn. Hitler's WWII Eastern Front HQ. ~200 concrete bunker ruins in pine forest. Stauffenberg's July 1944 assassination attempt site. Tickets at gate. Allow 2–2.5h.</description>
     <styleUrl>#nature</styleUrl>
     <Point><coordinates>21.4886,54.0772,0</coordinates></Point>
   </Placemark>
@@ -296,7 +296,7 @@
     <Point><coordinates>21.7580,54.0395,0</coordinates></Point>
   </Placemark>
 
-  <!-- DAY 11 — MASURIA TO BYDGOSZCZ -->
+  <!-- DAY 11 — MASURIA TO BRODNICA LAKE DISTRICT -->
   <Placemark>
     <name>🏞️ Mrągowo — Masurian lake chain (Day 11)</name>
     <description>~30 km from Giżycko. Road threads between lakes Niegocin, Śniardwy, Mikołajskie. Morning mist on the water.</description>
@@ -341,8 +341,8 @@
   </Placemark>
 
   <Placemark>
-    <name>🛣️ Gorzów Wielkopolski — A2 junction &amp; last Poland fuel (Day 12)</name>
-    <description>~50 km from Drawieński NP. Join A2/E30 westbound. Last fuel before German border at Świecko/Frankfurt Oder. ~120 km to Berlin.</description>
+    <name>🛣️ Gorzów Wielkopolski — S3 connection to A2 &amp; last Poland fuel (Day 12)</name>
+    <description>~50 km from Drawieński NP. Connect via S3 to A2/E30 westbound. Last fuel before German border at Świecko/Frankfurt Oder. ~120 km to Berlin.</description>
     <styleUrl>#waypoint</styleUrl>
     <Point><coordinates>15.2369,52.7325,0</coordinates></Point>
   </Placemark>
@@ -362,6 +362,7 @@
 
   <Placemark>
     <name>Ferry 1: Rostock → Trelleborg (sea)</name>
+    <description>Night 0→1 · TT-Line · ~310 km sea · Departs 21:30, arrives ~07:30 · ~10h between the listed local times (same time zone). Book a cabin. Archived planning information from the HTML itinerary.</description>
     <styleUrl>#ferry_line</styleUrl>
     <LineString><tessellate>1</tessellate><coordinates>
       12.10058,54.15168,0
@@ -417,6 +418,7 @@
 
   <Placemark>
     <name>Ferry 2: Kapellskär → Paldiski (sea, overnight)</name>
+    <description>Night 4→5 · DFDS · ~557 km sea · Departs 21:00 Sweden, arrives 08:30 Estonia (+1h time zone) · ~10.5h between the listed local times. Book a cabin. Archived planning information from the HTML itinerary.</description>
     <styleUrl>#ferry_line</styleUrl>
     <LineString><tessellate>1</tessellate><coordinates>
       19.0728,59.7265,0
@@ -471,8 +473,8 @@
   </Placemark>
 
   <Placemark>
-    <name>🌆 Vilnius — morning optional stop (Day 9)</name>
-    <description>28 km from Trakai. Gediminas Castle hill panorama, Gates of Dawn, Užupis. 1h walk if not visited last evening. Fuel up before heading southeast to the border. GPS: 54.687, 25.280.</description>
+    <name>🌆 Vilnius — morning walk if not visited last evening (Day 9)</name>
+    <description>28 km from Trakai. Gediminas Castle hill panorama, Gates of Dawn, Užupis. 1h walk if not visited last evening. Fuel up before heading southwest to the border. GPS: 54.687, 25.280.</description>
     <styleUrl>#waypoint</styleUrl>
     <Point><coordinates>25.2797,54.6872,0</coordinates></Point>
   </Placemark>
@@ -498,7 +500,7 @@
   </Placemark>
 
   <Placemark>
-    <name>Day 10: Wolf's Lair excursion (rest day, no main riding)</name>
+    <name>Day 10: Wolf's Lair excursion (rest day, optional short local riding)</name>
     <styleUrl>#road_line</styleUrl>
     <LineString><tessellate>1</tessellate><coordinates>
       21.7614,54.0383,0
