@@ -1,2 +1,6 @@
 # Local review, validation and changelog notes
 /.local-notes/
+
+# Local IDE settings and Finder metadata
+/.idea/
+.DS_Store
